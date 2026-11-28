@@ -205,10 +205,14 @@
     }
     const heroPose=pose(player,step?.from);
     const dogMoving=step&&dog.travel!==step.dogFrom.travel;
+    const dogPose=dogMoving?{
+      progress:tween,
+      distance:step.dogFrom.travel+(dog.travel-step.dogFrom.travel)*tween
+    }:null;
     ctx.setTransform(zoom*ratio,0,0,zoom*ratio,-camera.x*zoom*ratio,-camera.y*zoom*ratio);
     terrain.draw(ctx,view,[
       ...forestLoot.actors(ctx,time,view),
-      {...d,draw:()=>forestSprites.draw(ctx,'dog',d.x,d.y,dog.dir,dogMoving?{progress:tween}:null)},
+      {...d,draw:()=>forestSprites.draw(ctx,'dog',d.x,d.y,dog.dir,dogPose)},
       {...p,draw:()=>forestSprites.draw(ctx,'hero',p.x,p.y,heroPose.dir,heroPose)}
     ],time);
     frameId=requestAnimationFrame(draw);

@@ -200,16 +200,19 @@ async function run(){
       const c=document.createElement('canvas');c.width=100;c.height=100;
       const ctx=c.getContext('2d');
       return ['hero','dog'].map(name=>['up','down','left','right'].map(dir=>{
-        const steps=name==="hero"?8:7;
+        const side=name==="dog"&&(dir==="left"||dir==="right");
+        const steps=name==="hero"?8:side?16:7;
         const frames=Array.from({length:steps},(_,i)=>{
-          const pose=name==="hero"?{distance:i*80/steps+.5,weight:1}:{progress:(i+.5)/(steps+1)};
+          const phase=(i+.5)/steps;
+          const pose=name==="hero"?{distance:i*80/steps+.5,weight:1}
+            :side?{progress:phase,distance:phase*40/1.5}:{progress:(i+.5)/(steps+1)};
           ctx.clearRect(0,0,100,100);forestSprites.draw(ctx,name,50,75,dir,pose);
           return c.toDataURL();
         });
         return new Set(frames).size;
       }));
     });
-    assert.ok(atlas.every((dirs,index)=>dirs.every(n=>n===(index?7:8))));
+    assert.deepEqual(atlas,[[8,8,8,8],[7,7,16,16]]);
     const obstacle=await page.evaluate(()=>{
       const start=data.game.exploration.player;
       const directions=[['ArrowUp',0,-1],['ArrowLeft',-1,0],['ArrowDown',0,1],['ArrowRight',1,0]];
@@ -380,6 +383,9 @@ async function run(){
     await visible(page,'#battleVictory.boss-victory');
     assert.ok(Date.now()-reveal>=1650);
     assert.equal(await page.locator('#battleVictory h2').textContent(),'FASE CONCLUÍDA!');
+    assert.deepEqual(await page.locator('#battleVictory .victory-team img').evaluateAll(
+      images=>images.map(image=>getComputedStyle(image).animationName)
+    ),['none','none']);
     assert.equal(await page.locator('#battleVictory h3').textContent(),'RECOMPENSA ESPECIAL');
     assert.ok(await page.locator('#victoryContinue').isDisabled());
     await page.locator('#openChestBtn').tap();

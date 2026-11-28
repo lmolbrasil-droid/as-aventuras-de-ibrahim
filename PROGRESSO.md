@@ -311,3 +311,9 @@ A regressão em Chromium desktop e Pixel 7 emulado passou, incluindo os dois com
 Base `7b53dd6ee843a211413f85e135129c27c6d86de2`. A caminhada usa os quadros do atlas aprovado numa ordem de apoio, avanço e retorno ao apoio por direção. A fase acompanha o deslocamento do cachorro dentro de cada passo. Ao parar, o cachorro volta ao quadro de repouso. A escala de desenho no mapa passou de 0,73 para 0,5475, com o mesmo ponto de apoio e sombra proporcional. As posições na grade e o rastro do companheiro permanecem os mesmos.
 
 A comparação local em 393 × 830 CSS px exercitou as quatro direções, curvas, paradas e retomadas. A captura do canvas confirmou 25% de redução nos dois eixos, ponto de apoio estável e distância de uma casa depois de cada parada. A regressão cobre as quatro direções e os fluxos de jogo. Os dois hashes dos scripts de mapa foram atualizados para o cache offline. A entrega aguarda aprovação visual.
+
+## Revisão 15 · passada lateral e comemoração de Arborian
+
+Base `be60c8b39d141b9946c1069d2c3fa8bbd64a8357`. Os quadros laterais da R14 repetiam poses com pouca alternância entre as patas dianteiras e traseiras. Os perfis foram reconstruídos a partir da arte lateral aprovada. Cada lado tem 16 quadros com o apoio escalonado das quatro patas. O ciclo segue a distância percorrida e mantém fase entre casas. A escala 0,5475, a linha de apoio, os quadros verticais e de repouso e a posição do companheiro foram preservados.
+
+Em FASE CONCLUÍDA!, as imagens comemorativas usam a mesma regra estática da vitória comum. A derrota de Arborian e a transição anterior ao anúncio continuam com suas animações. O atlas lateral integra o cache offline. A entrega permanece local até aprovação visual.

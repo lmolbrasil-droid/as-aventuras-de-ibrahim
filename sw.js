@@ -12,7 +12,7 @@ const CORE = [
   './icons/ibrahim-icon-512-v143.png', './icons/ibrahim-maskable-512-v143.png',
   './assets/item-medicine.svg', './assets/item-cure.svg',
   './assets/forest-treasure.svg', './assets/item-smoke.svg', './assets/item-sleep.svg', './assets/item-backpack.svg',
-  './assets/walk-ibrahim-r10.webp?v=11', './assets/walk-dog-r9.webp?v=11',
+  './assets/walk-ibrahim-r10.webp?v=11', './assets/walk-dog-r9.webp?v=11', './assets/walk-dog-side-r15.webp?v=11',
   './assets/dupla-rostos.webp', './assets/arena-ogro-r8.webp', './assets/arena-arborian-r8.webp', './assets/combat-commands.svg', './assets/ibrahim_ready.png', './assets/companion_dog.png', './assets/ibrahim_idle.png',
   './assets/ibrahim_attack.png', './assets/ibrahim_defend.png', './assets/ibrahim_hurt.png',
   './assets/ibrahim_celebrate.png', './assets/ibrahim_victory.png',
@@ -45,15 +45,16 @@ const CORE = [
   './assets/sfx_skill.wav', './assets/sfx_win.wav'
 ];
 const INTEGRITY = {
-  './scripts/phase1.css?v=11': 'sha384-CrhqhNPjMXCMxwBybJdCiPVG4z3IFLfaA/ua9WTsmK97CSo3Lzjxdm1ttVoXdbo1',
+  './scripts/phase1.css?v=11': 'sha384-En0nrqozApL8uGWtT3icJSUBfqfn/H0U9cDVtyejGe3Ph6M/vOBQ/FHOB7gNDD8L',
   './scripts/phase1-music.js?v=11': 'sha384-w8cmsKNQyYc6UsZtbdLR9p6p3DDoTicdTg8mH4Xm8WYcWMg/TX3Ek3fj7vxC481J',
-  './scripts/phase1-sprites.js?v=11': 'sha384-pWYiZZLTM5/k657lukbPRWtts+wTr4I8C0pRkoVe+NHsCu22mPUtXHURLJmPDm+9',
+  './scripts/phase1-sprites.js?v=11': 'sha384-VQGCORDAbsQthYHiImGvzddk9lVliovXT5RD/PIHtvZfMftGNqDKz1tWUk108rKt',
   './scripts/phase1-terrain.js?v=11': 'sha384-g4gJTOJRO2vdQqTf7W3drU4FfxsStmNYHjKuG4FTxDK4Rgpaa9H5R7h0jT9plW0k',
-  './scripts/phase1-world.js?v=11': 'sha384-r+tnx/VCrvuPFqSFbQOPZe3Q6PdHS+ECxXnaSIglRBIjBStvi7ol7QCGNPhoMmOI',
+  './scripts/phase1-world.js?v=11': 'sha384-2rGQfWmW4z4Uw2UHHRAA4JUd314bLfKoWWoZOb+pHSTY8mXnWZDN1Xp6b/utdHGd',
   './scripts/phase1-combat.js?v=11': 'sha384-X0IfNocNTE9g9KmaRze26MXLkO46nDr7aIKqSGiYcUhUjnLZ6UeGXgk5UbEXu3AC',
   './scripts/phase1-loot.js?v=11': 'sha384-IMr8MIK6docj9PP5U3cYhCEjXsd0C18OK1bj/WG6afZOMKdZ07eSfgTeNij9M0R0',
   './assets/walk-ibrahim-r10.webp?v=11': 'sha384-tG9f/AMGF2TOZPaSn8XL+ihlPCR8HCnCwP/bQvMtH4kCDuQXPt8z8W8dmJp8fBJG',
   './assets/walk-dog-r9.webp?v=11': 'sha384-CgxuWQIw6wGvG+lZ7R76WwqJyi+N5n7KaochCKudt6VEo76Ib7wAG7kpcV/iEmNp',
+  './assets/walk-dog-side-r15.webp?v=11': 'sha384-mDin/BGqAPBttSggGvFGUkHmyQ+HVR7vkwj+7K7y7BFHPFhx0rlh9cO4Ugi9OFO+',
 };
 const entry = new URL('./index.html', self.registration.scope).href;
 
