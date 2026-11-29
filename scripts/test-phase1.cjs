@@ -132,7 +132,8 @@ async function run(){
       window.strikeAudio=[];
       AudioBufferSourceNode.prototype.start=function(...args){
         const phase=document.getElementById('battleScene')?.dataset.normalStrike;
-        if(phase&&this.buffer?.duration===3&&args[2])strikeAudio.push([phase,args[1],args[2]]);
+        const duration=Math.round(this.buffer?.duration*1000)/1000;
+        if(phase&&[2.5,3].includes(duration))strikeAudio.push([phase,duration,args]);
         return startNoise.apply(this,args);
       };
       const random=Math.random;
@@ -307,7 +308,7 @@ async function run(){
     assert.deepEqual(strikeTrace.map(beat=>beat[2]),[32,32,16,16]);
     assert.ok(strikeTrace[2][1]-strikeTrace[0][1]>=1100);
     assert.ok(strikeTrace[3][1]-strikeAt>=1700);
-    assert.deepEqual(await page.evaluate(()=>strikeAudio),[['prepare',0,.70],['swing',.75,.43],['impact',1.25,.43],['impact',1.76,.72]]);
+    assert.deepEqual(await page.evaluate(()=>strikeAudio),[['prepare',2.5,[]]]);
     await page.locator('#bagBtn').tap();
     await page.getByRole('button',{name:'Usar Doce do Sono'}).tap();
     await page.waitForFunction(()=>data.game.dailyBattle[todayKey].sleepTurns===2&&!document.querySelector('#defendBtn').disabled);

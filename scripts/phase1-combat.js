@@ -146,31 +146,30 @@
   }
   function normalAttack(){
     return run(async b=>{
+      const loading=forestMusic.lightningPending();
+      if(loading)await loading;
+      if(current()!==b||!ready(b))return;
       const damage=gamePower()+Math.floor(Math.random()*7)+4;
       story('Ibrahim prepara o Corte Relâmpago.');
       if(data.game.exploration.boss)setEnemyPose('defend',0);
       scene.dataset.normalStrike='prepare';
       setHeroPose('ready',0);
       forestMusic.duck(2.5);
-      sound('normal-ready');
+      sound('lightning');
       await wait(700);
       scene.dataset.normalStrike='swing';
       story('Corte Relâmpago!');
       setHeroPose('attack',0);
-      sound('normal-swing');
       await wait(500);
 
       scene.dataset.normalStrike='impact';
       setEnemyPose('hurt',0);
       story(gameEnemy()[0]+' recebeu '+damage+' de dano.');
-      sound('normal-impact');
       b.hp=Math.max(0,b.hp-damage);
       b.attacks=(b.attacks||0)+1;
       hitNumber(damage,'enemy');
       refresh();
-      await wait(155);
-      sound('normal-recoil');
-      await wait(345);
+      await wait(500);
       if(b.hp&&!data.game.exploration.boss)setEnemyPose('idle',0);
       await wait(100);
 

@@ -317,3 +317,11 @@ A comparação local em 393 × 830 CSS px exercitou as quatro direções, curvas
 Base `be60c8b39d141b9946c1069d2c3fa8bbd64a8357`. Os quadros laterais da R14 repetiam poses com pouca alternância entre as patas dianteiras e traseiras. Os perfis foram reconstruídos a partir da arte lateral aprovada. Cada lado tem 16 quadros com o apoio escalonado das quatro patas. O ciclo segue a distância percorrida e mantém fase entre casas. A escala 0,5475, a linha de apoio, os quadros verticais e de repouso e a posição do companheiro foram preservados.
 
 Em FASE CONCLUÍDA!, as imagens comemorativas usam a mesma regra estática da vitória comum. A derrota de Arborian e a transição anterior ao anúncio continuam com suas animações. O atlas lateral integra o cache offline. A entrega permanece local até aprovação visual.
+
+## Revisão 16 · Corte Relâmpago Fantasia Épica
+
+Base `7be65d39585bb7242dd869dbbe31216a96ce24bb`. A alternativa C do commit de evidências `ad4732d55661ce859af9b32d496fb358509492e0` foi integrada byte a byte. O ataque normal inicia uma reprodução única de 2,5 s na preparação. A mixagem aprovada já contém recuo e dissipação. O controle Música mantém o comportamento anterior e o cache offline inclui o WAV e sua atribuição CC BY-SA 3.0. A versão segue local até aprovação de publicação.
+
+### Revisão 16 · substituições CC0
+
+A candidata para nova avaliação troca somente o recorte vocal e o aço de Wildfire Games por amostras CC0 da Kenney. Os componentes restantes foram recriados com as mesmas fontes, sementes, tempos e ganho da mixagem C. O WAV mantém 2,5 s e os marcos do golpe. Os créditos anexos identificam as cinco amostras externas e as camadas originais. Esta mixagem substitui a anterior apenas no ambiente local.

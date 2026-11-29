@@ -44,7 +44,10 @@ window.forestMusic = (() => {
     choir:{harmonics:[1,.31,.18,.44,.28,.12],attack:.38,release:.39,vibrato:2.2},
     horn:{harmonics:[1,.54,.26,.2,.1,.06],attack:.095,release:.2,vibrato:1.2}
   };
-  let ctx, master, scoreBus, dry, reverb, noise, timer, track, lightningBuffer;
+  const lightningBytes=fetch('assets/corte-relampago-fantasia-epica.wav')
+    .then(response=>{if(!response.ok)throw Error('Arquivo de áudio indisponível');return response.arrayBuffer();})
+    .catch(error=>{console.warn('Corte Relâmpago:',error.message);});
+  let ctx, master, scoreBus, dry, reverb, noise, timer, track, lightningBuffer, lightningLoad;
   let lastVictory=false;
   let requested='',enabled=localStorage.getItem('ibrahimMusic')!=='off';
   const waves={};
@@ -58,9 +61,8 @@ window.forestMusic = (() => {
     const Audio=window.AudioContext||window.webkitAudioContext;
     if(!Audio||ctx)return;
     ctx=new Audio();
-    fetch('assets/corte-relampago-r9.wav')
-      .then(response=>{if(!response.ok)throw Error('Arquivo de áudio indisponível');return response.arrayBuffer();})
-      .then(bytes=>ctx.decodeAudioData(bytes))
+    lightningLoad=lightningBytes
+      .then(bytes=>bytes&&ctx.decodeAudioData(bytes))
       .then(buffer=>{lightningBuffer=buffer;})
       .catch(error=>console.warn('Corte Relâmpago:',error.message));
     master=ctx.createGain();master.gain.value=.7;
@@ -272,23 +274,14 @@ window.forestMusic = (() => {
     sample.connect(filter);filter.connect(amp);amp.connect(master);
     sample.start(t,0,duration+.01);
   }
-  // Corte Relâmpago has its own amplitude and pitch envelopes. The sub
-  // impact and upper resonances are separate so the strike stays clear at
-  // low speaker volume without increasing the bus gain.
-  const lightning={
-    'normal-ready':[0,.70],
-    'normal-swing':[.75,.43],
-    'normal-impact':[1.25,.43],
-    'normal-recoil':[1.76,.72]
-  };
-  function playLightning(name){
+  function playLightning(){
     if(!lightningBuffer)return;
     const source=ctx.createBufferSource(),gain=ctx.createGain();
     source.buffer=lightningBuffer;
-    gain.gain.value=.68;
-    source.connect(gain);gain.connect(master);
-    const [offset,duration]=lightning[name];
-    source.start(ctx.currentTime+.008,offset,duration);
+    // The approved recording already includes its own reflections and tail.
+    gain.gain.value=master.gain.value;
+    source.connect(gain);gain.connect(dry);
+    source.start();
   }
   const details={
     'bag-open':{sweep:[.23,430,870,.17],notes:[91,96,88],voice:'harp',gap:.055,delay:.09,volume:.056},
@@ -304,6 +297,7 @@ window.forestMusic = (() => {
   };
   return {
     unlock,
+    lightningPending(){return lightningBuffer?undefined:lightningLoad;},
     setMode(mode){requested=mode;activate();},
     duck(duration){
       if(!ctx||ctx.state!=='running')return;
@@ -317,7 +311,7 @@ window.forestMusic = (() => {
     effect(name){
       if(!ctx||ctx.state!=='running')return;
       if(name.startsWith('bag-')&&!enabled)return;
-      if(lightning[name]){playLightning(name);return;}
+      if(name==='lightning'){playLightning();return;}
       const detail=details[name];
       if(detail){
         const t=ctx.currentTime+.012;
