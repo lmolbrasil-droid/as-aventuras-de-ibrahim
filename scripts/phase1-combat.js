@@ -65,6 +65,7 @@
     if(guarded)setHeroPose('defend',0);
     story('O Ogro ergueu sua clava.');
     scene.dataset.ogreStrike='prepare';
+    scene.dataset.incoming='brace';
     setEnemyPose('attack',0);
     forestMusic.duck(2.5);
     sound('ogre-growl');
@@ -75,6 +76,7 @@
     await wait(500);
 
     scene.dataset.ogreStrike='impact';
+    scene.dataset.incoming='impact';
     setHeroPose(guarded?'defend':'hurt',0);
     effect.dataset.guard=guarded?'on':'';
     sound(guarded?'ogre-parry':'ogre-crush');
@@ -84,6 +86,7 @@
 
     scene.dataset.ogreStrike='return';
     await wait(700);
+    delete scene.dataset.incoming;
     setEnemyPose('idle',0);
     if(combat.hp&&!guarded)setHeroPose('idle',0);
     scene.dataset.ogreStrike='settle';
@@ -113,11 +116,13 @@
     const damage=Math.max(1,Math.round(raw*(guarded?.4:1)));
     if(!boss){await ogreTurn(b,combat,damage,guarded,recoverFromHit);return;}
     scene.dataset.motion='arborian-windup';
+    scene.dataset.incoming='brace';
     if(guarded)setHeroPose('defend',0);
     setEnemyPose('attack',0);
     cue('leaves');
     story('Arborian reuniu a energia das raízes.');
     await wait(630);
+    scene.dataset.incoming='impact';
     setHeroPose(guarded?'defend':'hurt',830);
     effect.dataset.guard=guarded?'on':'';
     cue('roots');
@@ -125,6 +130,7 @@
     applyEnemyImpact(b,combat,damage);
     story(guarded?'O escudo bloqueou 60% do golpe. Ibrahim perdeu '+damage+' de vida.':'Ibrahim perdeu '+damage+' de vida.');
     await wait(860);
+    delete scene.dataset.incoming;
     setEnemyPose('idle',0);
     if(!combat.hp)window.forestWorld.resolveBattle(b);
   }
@@ -139,6 +145,7 @@
       delete scene.dataset.companionPose;
       delete scene.dataset.normalStrike;
       delete scene.dataset.ogreStrike;
+      delete scene.dataset.incoming;
       effect.dataset.cue='';effect.dataset.guard='';
       busy=false;
       refresh();

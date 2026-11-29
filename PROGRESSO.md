@@ -325,3 +325,7 @@ Base `7be65d39585bb7242dd869dbbe31216a96ce24bb`. A alternativa C do commit de ev
 ### Revisão 16 · substituições CC0
 
 A candidata para nova avaliação troca somente o recorte vocal e o aço de Wildfire Games por amostras CC0 da Kenney. Os componentes restantes foram recriados com as mesmas fontes, sementes, tempos e ganho da mixagem C. O WAV mantém 2,5 s e os marcos do golpe. Os créditos anexos identificam as cinco amostras externas e as camadas originais. Esta mixagem substitui a anterior apenas no ambiente local.
+
+## Revisão 17 · reação, ataque do Ogro, espada, botões e vida
+
+Base `8774462950d85d5bf1fc1af864d13e3600ccab4f`. Ibrahim apresenta o escudo antes do golpe recebido e flexiona a parte superior do corpo no impacto, mantendo o cálculo de dano. A clava e o braço de ataque do Ogro usam pixels da pose original em uma camada articulada. Os quadros de execução e recuperação do Corte Relâmpago receberam a lâmina íntegra da preparação. Os dois ícones superiores foram alinhados às áreas visíveis dos inferiores. Novos encontros começam com 64 HP para o Ogro e 80 HP para Arborian. Encontros já registrados preservam a vida e o máximo anteriores. A regressão local passou e a entrega aguarda avaliação.

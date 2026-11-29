@@ -256,6 +256,7 @@ async function run(){
     await page.evaluate(()=>{window.dice=0;});
     const randomRoute=route(page,'grass');
     await openIntro(page,/Ogro/, 'ogre-r8/idle.webp',()=>randomRoute);
+    assert.equal(await page.locator('#enemyHPText').textContent(),'64/64');
     const ogreAudio=await audioSignature(page);
     assert.notDeepEqual(mapAudio,ogreAudio);
     const encounter=await position(page);
@@ -294,7 +295,7 @@ async function run(){
     await waitAsset(page,'ogre-r8/hurt.webp');
     await snapshot(page,'impacto-ogro');
     const afterNormal=await page.evaluate(()=>data.game.dailyBattle[todayKey].hp);
-    assert.equal(afterNormal,16);
+    assert.equal(afterNormal,48);
     await page.waitForFunction(()=>!document.getElementById('doubleBtn').disabled);
     const ogre=await page.evaluate(()=>ogreTrace);
     assert.deepEqual(ogre.map(beat=>beat[0]),['regroup','prepare','swing','impact','return','settle']);
@@ -305,7 +306,7 @@ async function run(){
     assert.deepEqual(await page.evaluate(()=>ogreAudio),[['prepare',.55],['swing',.4],['impact',.29]]);
     const strikeTrace=await page.evaluate(()=>strikeTrace);
     assert.deepEqual(strikeTrace.map(beat=>beat[0]),['prepare','swing','impact','recover']);
-    assert.deepEqual(strikeTrace.map(beat=>beat[2]),[32,32,16,16]);
+    assert.deepEqual(strikeTrace.map(beat=>beat[2]),[64,64,48,48]);
     assert.ok(strikeTrace[2][1]-strikeTrace[0][1]>=1100);
     assert.ok(strikeTrace[3][1]-strikeAt>=1700);
     assert.deepEqual(await page.evaluate(()=>strikeAudio),[['prepare',2.5,[]]]);
@@ -347,6 +348,7 @@ async function run(){
     await route(page,{x:33,y:24});
     await snapshot(page,'clareira-arborian');
     await openIntro(page,/Arborian/, 'poses-r8-aprovadas/arborian/idle.webp',()=>page.keyboard.press('ArrowRight'));
+    assert.equal(await page.locator('#enemyHPText').textContent(),'80/80');
     const bossAudio=await audioSignature(page);
     assert.notDeepEqual(bossAudio,mapAudio);
     assert.notDeepEqual(bossAudio,ogreAudio);
@@ -355,7 +357,7 @@ async function run(){
     await waitAsset(page,'poses-r8-aprovadas/arborian/hurt.webp');
     await snapshot(page,'impacto-arborian');
     await page.waitForFunction(()=>!document.querySelector('#defendBtn').disabled);
-    assert.ok(await page.evaluate(()=>data.game.dailyBattle[todayKey].hp<40));
+    assert.ok(await page.evaluate(()=>data.game.dailyBattle[todayKey].hp<80));
 
     await page.locator('#bagBtn').tap();
     await page.getByRole('button',{name:'Usar Doce do Sono'}).tap();
@@ -371,6 +373,8 @@ async function run(){
     await waitAsset(page,'poses-r8-aprovadas/arborian/attack.webp');
     await page.waitForFunction(()=>document.querySelector('#forestImpact').dataset.guard==='on');
     await snapshot(page,'defesa-arborian');
+    await page.waitForFunction(()=>!document.querySelector('#attackBtn').disabled);
+    await page.locator('#attackBtn').tap();
     await page.waitForFunction(()=>!document.querySelector('#doubleBtn').disabled);
     await page.locator('#doubleBtn').tap();
     await visible(page,'.boss-fallen');

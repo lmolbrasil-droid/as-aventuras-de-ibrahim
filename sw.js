@@ -17,6 +17,11 @@ const CORE = [
   './assets/dupla-rostos.webp', './assets/arena-ogro-r8.webp', './assets/arena-arborian-r8.webp', './assets/combat-commands.svg', './assets/ibrahim_ready.png', './assets/companion_dog.png', './assets/ibrahim_idle.png',
   './assets/ibrahim_attack.png', './assets/ibrahim_defend.png', './assets/ibrahim_hurt.png',
   './assets/ibrahim_celebrate.png', './assets/ibrahim_victory.png',
+  './assets/combat-r17/ibrahim-attack.webp',
+  './assets/combat-r17/ibrahim-recover.webp',
+  './assets/combat-r17/ibrahim-shield-impact.webp',
+  './assets/combat-r17/ogre-arm.webp',
+  './assets/combat-r17/ogre-body.webp',
   './assets/ogre-r8/idle.webp', './assets/ogre-r8/hurt.webp',
   './assets/ogre-r8/attack.webp', './assets/ogre-r8/fallen.webp',
   './assets/poses-r8-aprovadas/arborian/attack.webp',
@@ -46,12 +51,12 @@ const CORE = [
   './assets/sfx_skill.wav', './assets/sfx_win.wav'
 ];
 const INTEGRITY = {
-  './scripts/phase1.css?v=11': 'sha384-En0nrqozApL8uGWtT3icJSUBfqfn/H0U9cDVtyejGe3Ph6M/vOBQ/FHOB7gNDD8L',
+  './scripts/phase1.css?v=11': 'sha384-gV0uDyTbtHlJtOMWRrGEqZtuD8P3QQ8G98IKmNq+0SHZXNQ+p9Dt9Rhc6Y04Kfff',
   './scripts/phase1-music.js?v=11': 'sha384-XYHaQFTzZ94MSjad+VG07lJ/kXaJ5uyl0EnxBfWEc9BGeq60ba+D+a3BcRJezbVj',
   './scripts/phase1-sprites.js?v=11': 'sha384-VQGCORDAbsQthYHiImGvzddk9lVliovXT5RD/PIHtvZfMftGNqDKz1tWUk108rKt',
   './scripts/phase1-terrain.js?v=11': 'sha384-g4gJTOJRO2vdQqTf7W3drU4FfxsStmNYHjKuG4FTxDK4Rgpaa9H5R7h0jT9plW0k',
-  './scripts/phase1-world.js?v=11': 'sha384-2rGQfWmW4z4Uw2UHHRAA4JUd314bLfKoWWoZOb+pHSTY8mXnWZDN1Xp6b/utdHGd',
-  './scripts/phase1-combat.js?v=11': 'sha384-hkO/tJA8QdNrLuOwzkc9XgWgqeR5nBxGyqxp1NZ4lEiMxyIKn6rxn8FM4ylWc6b3',
+  './scripts/phase1-world.js?v=11': 'sha384-12olz1N9bafJGTEbO3Plw+HINCm4pf0HIHbvFrDcYR01GwgY7kJE9eGCOfYJukln',
+  './scripts/phase1-combat.js?v=11': 'sha384-62lNUEMHXHfpqyjc58ONYSxjf9Njy7zPIhEwo/yQ+qBMv9PfLkO9ZM+WSTVUlDFL',
   './scripts/phase1-loot.js?v=11': 'sha384-IMr8MIK6docj9PP5U3cYhCEjXsd0C18OK1bj/WG6afZOMKdZ07eSfgTeNij9M0R0',
   './assets/walk-ibrahim-r10.webp?v=11': 'sha384-tG9f/AMGF2TOZPaSn8XL+ihlPCR8HCnCwP/bQvMtH4kCDuQXPt8z8W8dmJp8fBJG',
   './assets/walk-dog-r9.webp?v=11': 'sha384-CgxuWQIw6wGvG+lZ7R76WwqJyi+N5n7KaochCKudt6VEo76Ib7wAG7kpcV/iEmNp',

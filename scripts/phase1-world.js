@@ -247,7 +247,7 @@
     saved.battleDate=todayKey;
     saved.hadBattle=Object.hasOwn(battles,todayKey);
     saved.savedBattle=battles[todayKey]||null;
-    battles[todayKey]={stage:data.game.stage,hp:enemy[2],won:false,escaped:false,attacks:0,
+    battles[todayKey]={stage:data.game.stage,hp:enemy[2],maxHp:enemy[2],won:false,escaped:false,attacks:0,
       doubleUsed:false,rewardClaimed:false,chestOpened:false,guardActive:false,exploration:true};
     if(data.game.combat.hp<=0)data.game.combat.hp=data.game.combat.maxHp;
     persistPosition();
@@ -394,7 +394,7 @@
       const enemy=gameEnemy();
       saved.hadBattle=Object.hasOwn(battles,todayKey);
       saved.savedBattle=battles[todayKey]||null;
-      battles[todayKey]={stage:data.game.stage,hp:enemy[2],exploration:true};
+      battles[todayKey]={stage:data.game.stage,hp:enemy[2],maxHp:enemy[2],exploration:true};
     }
     saved.battleDate=todayKey;
     restoreActors();

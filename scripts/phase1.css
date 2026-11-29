@@ -347,14 +347,13 @@ body.world-open { overflow: hidden; }
 #ogreStrikeFx { position:absolute;inset:0;z-index:10;pointer-events:none; }
 #ogreStrikeFx::before,#ogreStrikeFx::after,#ogreStrikeFx i { position:absolute;content:"";opacity:0; }
 #battleScene[data-ogre-strike="prepare"] {transform-origin:77% 69%;animation:club-camera-in .5s both;}
-#battleScene[data-ogre-strike="prepare"] #gameMonster {animation:club-raise .5s cubic-bezier(.23,.6,.22,1) both!important;}
+#battleScene[data-ogre-strike="prepare"] #ogreClubArm {animation:club-raise .5s cubic-bezier(.23,.6,.22,1) both;}
 #battleScene[data-ogre-strike="swing"] {transform-origin:77% 69%;animation:club-camera-swing .5s both;}
-#battleScene[data-ogre-strike="swing"] #gameMonster {animation:club-swing .5s cubic-bezier(.56,.08,.24,1) both!important;}
+#battleScene[data-ogre-strike="swing"] #ogreClubArm {animation:club-swing .5s cubic-bezier(.56,.08,.24,1) both;}
 #battleScene[data-ogre-strike="impact"] {transform-origin:77% 69%;animation:club-camera-hit .6s ease-out both;}
-#battleScene[data-ogre-strike="impact"] #gameMonster {animation:club-follow .6s ease-out both!important;}
+#battleScene[data-ogre-strike="impact"] #ogreClubArm {animation:club-follow .6s ease-out both;}
 #battleScene[data-ogre-strike="return"] {transform-origin:77% 69%;animation:club-camera-out .7s ease-in-out both;}
-#battleScene[data-ogre-strike="return"] #gameMonster {animation:club-return .7s ease-in-out both!important;}
-#battleScene[data-ogre-strike="impact"] #gameHero {animation:club-player-recoil .6s ease-out both;}
+#battleScene[data-ogre-strike="return"] #ogreClubArm {animation:club-return .7s ease-in-out both;}
 [data-ogre-strike="prepare"] #ogreStrikeFx::before {
  inset:0;background:radial-gradient(ellipse at 74% 57%,transparent 19%,#23160fb0 85%);animation:forest-overlay-in .58s forwards;
 }
@@ -382,13 +381,12 @@ body.world-open { overflow: hidden; }
 @keyframes club-camera-swing {from{transform:scale(1.1)}to{transform:translateX(3%) scale(1.13)}}
 @keyframes club-camera-hit {0%,100%{transform:translateX(3%) scale(1.13)} 11%{transform:translate(1%,-1%) scale(1.14)} 27%{transform:translate(4%,1%) scale(1.13)}}
 @keyframes club-camera-out {from{transform:translateX(3%) scale(1.13)}to{transform:none}}
-@keyframes club-raise {from{transform:rotate(-2deg)}to{transform:translate(4%,-7%) rotate(12deg) scale(1.04)}}
+@keyframes club-raise {from{transform:rotate(-80deg)} to{transform:rotate(0deg)}}
 #battleScene[data-ogre-strike="regroup"] #gameMonster {animation:ogre-rebalance .5s ease-out both;}
 @keyframes ogre-rebalance {from{transform:rotate(-2deg)}to{transform:rotate(0)}}
-@keyframes club-swing {0%{transform:translate(4%,-7%) rotate(12deg) scale(1.04)} 75%,100%{transform:translate(-61%,7%) rotate(-33deg) scale(1.07)}}
-@keyframes club-follow {from{transform:translate(-61%,7%) rotate(-33deg) scale(1.07)}to{transform:translate(-43%,4%) rotate(-19deg)}}
-@keyframes club-return {from{transform:translate(-43%,4%) rotate(-19deg)}to{transform:none}}
-@keyframes club-player-recoil {24%{transform:translate(-16%,2%) rotate(-8deg)}}
+@keyframes club-swing {from{transform:rotate(0deg)} to{transform:rotate(-103deg)}}
+@keyframes club-follow {from{transform:rotate(-103deg)} to{transform:rotate(-117deg)}}
+@keyframes club-return {from{transform:rotate(-117deg)} to{transform:rotate(-80deg)}}
 @keyframes club-arc {from{opacity:0;transform:translate(23%,-16%) rotate(-27deg)} 51%,84%{opacity:1}to{opacity:.25;transform:translate(-28%,14%) rotate(28deg)}}
 @keyframes club-dust {from{opacity:.92;transform:scale(.49)}to{opacity:0;transform:scale(1.5,1.16)}}
 @keyframes club-grit {from{opacity:1}to{opacity:0;transform:translate(var(--x),var(--y)) rotate(112deg)}}
@@ -565,8 +563,8 @@ body.world-open { overflow: hidden; }
 #ibrahimGame.in-encounter .battle-menu button > * {
   translate:var(--command-center-offset,0px) 0;
 }
-#ibrahimGame.in-encounter #attackBtn {--command-center-offset:-1.5px;}
-#ibrahimGame.in-encounter #defendBtn {--command-center-offset:-1.75px;}
+#ibrahimGame.in-encounter #attackBtn {--command-center-offset:-4.5px;}
+#ibrahimGame.in-encounter #defendBtn {--command-center-offset:-6.78px;}
 #ibrahimGame.in-encounter #doubleBtn {--command-center-offset:-.75px;}
 #ibrahimGame.in-encounter #bagBtn {--command-center-offset:-2.75px;}
 @media(max-width:380px){
@@ -574,5 +572,20 @@ body.world-open { overflow: hidden; }
   #ibrahimGame.in-encounter #doubleBtn .command-name {width:min-content;margin-inline:auto;}
 }
 @media(max-width:350px){
+  #ibrahimGame.in-encounter #defendBtn {--command-center-offset:-6.38px;}
   #ibrahimGame.in-encounter #bagBtn {--command-center-offset:-2.35px;}
+}
+
+
+/* The original torso and feet stay grounded while the club arm swings. */
+#ogreAttackArt {display:none;position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 2px #1615126b);}
+#ogreClubArm {transform-box:view-box;transform-origin:151px 253px;}
+#battleScene[data-ogre-strike] #gameMonster.enemy-pose-attack {animation:none!important;}
+#battleScene[data-ogre-strike] #gameMonster.enemy-pose-attack #enemySprite {visibility:hidden;}
+#battleScene[data-ogre-strike] #gameMonster.enemy-pose-attack #ogreAttackArt {display:block;}
+#battleScene[data-incoming] #gameHero {animation:none;}
+#battleScene[data-incoming="impact"] #heroSprite[src$="/defend.webp"] {animation:shield-contact .14s step-end;}
+@keyframes shield-contact { from {content:url("../assets/combat-r17/ibrahim-shield-impact.webp");} }
+@media(prefers-reduced-motion:reduce){
+  #battleScene[data-ogre-strike] #ogreClubArm,#battleScene[data-incoming="impact"] #heroSprite {animation:none;}
 }

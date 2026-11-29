@@ -329,7 +329,7 @@ main{background:transparent!important}
 <div class="hero-stage" id="gameHero"><img alt="Ibrahim, herói aventureiro" id="heroSprite" src="assets/poses-r13-ibrahim/idle.webp"/></div>
 <div class="pet-stage" id="gameCompanion"><img id="companionSprite" src="assets/poses-r8-aprovadas/dog/idle.webp" alt="Companheiro cachorro em corpo inteiro"></div>
 </div><div class="mount-badge" hidden="" id="mountBadge"></div>
-<div class="enemy-stage" id="gameMonster"><img alt="" id="enemySprite"/><div class="ogre-stars" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i></div></div>
+<div class="enemy-stage" id="gameMonster"><img alt="" id="enemySprite"/><svg id="ogreAttackArt" aria-hidden="true" viewBox="0 0 505 615" preserveAspectRatio="xMidYMax meet"><image id="ogreClubArm" width="505" height="615" href="assets/combat-r17/ogre-arm.webp"/><image width="505" height="615" href="assets/combat-r17/ogre-body.webp"/></svg><div class="ogre-stars" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i></div></div>
 <div class="attack-flash" id="attackFlash">✨</div><div class="damage-number" id="damageNumber"></div>
 <div class="enemy-hit-flash" id="enemyHitFlash">💥</div><div id="forestImpact" aria-hidden="true"></div>
 <div class="scene-ground"></div><div class="scene-caption" id="sceneCaption">FLORESTA ENCANTADA · FASE <span id="sceneStageLabel">1</span></div>
@@ -564,8 +564,8 @@ const gameStore=[
  {id:"sleepCandy",name:"Doce do Sono",art:"assets/item-sleep.svg",price:35,currency:"coins",type:"consumable",effect:"sleep",desc:"Impede dois turnos ofensivos do inimigo, inclusive Arborian."}
 ];
 const forestEnemies = {
- guardian: ["Arborian, Guardião da Floresta","🍃",40,"guardian","CLAREIRA DE ARBORIAN"],
- ogre: ["Ogro da Floresta","👹",32,"ogre","FLORESTA ENCANTADA"]
+ guardian: ["Arborian, Guardião da Floresta","🍃",80,"guardian","CLAREIRA DE ARBORIAN"],
+ ogre: ["Ogro da Floresta","👹",64,"ogre","FLORESTA ENCANTADA"]
 };
 const enemyArt = (enemy, pose = "idle") => enemy[3] === "ogre"
  ? "assets/ogre-r8/" + (pose==="defeated"?"fallen":pose) + ".webp"
@@ -611,7 +611,7 @@ function showSprite(id,src){
  if(img.getAttribute("src")!==src)img.src=src;
 }
 function renderTeamSprites(battle){
- const {motion,normalStrike,companionPose}=document.getElementById("battleScene").dataset;
+ const {motion,normalStrike,companionPose,incoming}=document.getElementById("battleScene").dataset;
  const hp=data.game.combat.hp;
  let hero=battle?.won?"victory":hp<=0?"defeated":currentHeroPose||"idle";
  if(hero==="ready"&&motion==="hero-windup")hero="double-ready";
@@ -623,7 +623,9 @@ function renderTeamSprites(battle){
  else if(motion==="companion-windup")dog="ready";
  else if(motion==="companion-strike")dog=companionPose||"attack";
  const commonVictory=hero==="victory"&&!data.game.exploration.boss;
- showSprite("heroSprite",commonVictory?"assets/ibrahim-vitoria-ogro-r7.png":combatArt("hero",hero));
+ const strikeArt=normalStrike&&["attack","recover"].includes(hero)?"assets/combat-r17/ibrahim-"+hero+".webp":null;
+ const shieldArt=incoming&&hp>0&&!battle?.won?combatArt("hero","defend"):null;
+ showSprite("heroSprite",commonVictory?"assets/ibrahim-vitoria-ogro-r7.png":shieldArt||strikeArt||combatArt("hero",hero));
  showSprite("companionSprite",combatArt("dog",dog));
 }
 let heroPoseTimer, enemyPoseTimer, currentHeroPose, currentEnemyPose;
@@ -675,16 +677,17 @@ function renderEvolution(){
 function renderGame(){
  ensureGame();
  const enemy=gameEnemy(),battle=data.game.dailyBattle[todayKey]||{hp:enemy[2],won:false,attacks:0};
+ const enemyMax=battle.maxHp||(battle.exploration?enemy[2]/2:enemy[2]);
  const hp=Math.max(0,data.game.combat.hp),maxHp=data.game.combat.maxHp;
  document.getElementById("gameStage").textContent=data.game.stage;
  const scene=document.getElementById("battleScene");scene.classList.remove("region-forest","region-cave","region-mountain","region-shadow");
  scene.classList.add("region-forest");
  document.getElementById("sceneCaption").textContent=enemy[4]+" · FASE "+data.game.stage;
  document.getElementById("gameEnemyName").textContent=enemy[0];
- document.getElementById("gameEnemyHP").textContent=battle.won?"Adversário derrotado!":"Energia: "+Math.max(0,battle.hp)+"/"+enemy[2];
- document.getElementById("gameHealthBar").style.width=(battle.won?0:Math.max(0,battle.hp)/enemy[2]*100)+"%";
- document.getElementById("enemyHPText").textContent=Math.max(0,battle.hp)+"/"+enemy[2];
- document.getElementById("enemyHPBar").style.width=Math.max(0,battle.hp)/enemy[2]*100+"%";
+ document.getElementById("gameEnemyHP").textContent=battle.won?"Adversário derrotado!":"Energia: "+Math.max(0,battle.hp)+"/"+enemyMax;
+ document.getElementById("gameHealthBar").style.width=(battle.won?0:Math.max(0,battle.hp)/enemyMax*100)+"%";
+ document.getElementById("enemyHPText").textContent=Math.max(0,battle.hp)+"/"+enemyMax;
+ document.getElementById("enemyHPBar").style.width=Math.max(0,battle.hp)/enemyMax*100+"%";
  document.getElementById("playerHPText").textContent=hp+"/"+maxHp;
  document.getElementById("playerHPBar").style.width=hp/maxHp*100+"%";
  const pet=gameStore.find(x=>x.id===data.game.equipped.pet);
