@@ -47,6 +47,15 @@ window.forestMusic = (() => {
   const lightningBytes=fetch('assets/corte-relampago-fantasia-epica.wav')
     .then(response=>{if(!response.ok)throw Error('Arquivo de áudio indisponível');return response.arrayBuffer();})
     .catch(error=>{console.warn('Corte Relâmpago:',error.message);});
+  const ogreRecordings={growl:null,swing:null,step:null,shield:null};
+  const ogreBytes=Object.keys(ogreRecordings).map(async cue=>{
+    try{
+      const response=await fetch('assets/ogre-r18/'+cue+'.wav');
+      if(!response.ok)throw Error('Arquivo de áudio indisponível');
+      return {cue,bytes:await response.arrayBuffer()};
+    }catch(error){console.warn('Ataque do Ogro:',cue,error.message);}
+  });
+  let ogreLoad;
   let ctx, master, scoreBus, dry, reverb, noise, timer, track, lightningBuffer, lightningLoad;
   let lastVictory=false;
   let requested='',enabled=localStorage.getItem('ibrahimMusic')!=='off';
@@ -65,6 +74,13 @@ window.forestMusic = (() => {
       .then(bytes=>bytes&&ctx.decodeAudioData(bytes))
       .then(buffer=>{lightningBuffer=buffer;})
       .catch(error=>console.warn('Corte Relâmpago:',error.message));
+    ogreLoad=Promise.all(ogreBytes.map(async file=>{
+      const recording=await file;
+      if(!recording)return;
+      const {cue,bytes}=recording;
+      try{ogreRecordings[cue]=await ctx.decodeAudioData(bytes);}
+      catch(error){console.warn('Ataque do Ogro:',cue,error.message);}
+    }));
     master=ctx.createGain();master.gain.value=.7;
     scoreBus=ctx.createGain();scoreBus.connect(master);
     ctx.addEventListener('statechange',activate);
@@ -286,10 +302,6 @@ window.forestMusic = (() => {
   const details={
     'bag-open':{sweep:[.23,430,870,.17],notes:[91,96,88],voice:'harp',gap:.055,delay:.09,volume:.056},
     'bag-close':{sweep:[.13,790,305,.10],notes:[81,88],voice:'harp',gap:.035,delay:.02,volume:.04},
-    'ogre-growl':{sweep:[.54,142,370,.19],notes:[32,37,34],voice:'reed',gap:.13,volume:.14},
-    'ogre-swing':{sweep:[.39,620,1740,.24],notes:[47,40],voice:'horn',gap:.11,volume:.105},
-    'ogre-crush':{sweep:[.28,810,140,.26],notes:[31,43,47],voice:'horn',gap:.055,volume:.14,drum:true},
-    'ogre-parry':{sweep:[.24,2650,920,.24],notes:[41,79,88],voice:'reed',gap:.05,volume:.115,drum:true},
     'discover-item':{notes:[67,72,76,79,84],voice:'harp',gap:.086,volume:.115},
     'discover-coins':{notes:[81,88,84,91],voice:'harp',gap:.059,volume:.11},
     'discover-gem':{notes:[72,79,83,86,91],voice:'flute',gap:.10,volume:.098},
@@ -297,6 +309,16 @@ window.forestMusic = (() => {
   };
   return {
     unlock,
+    ogreAudioPending(){return Object.values(ogreRecordings).every(Boolean)?undefined:ogreLoad;},
+    ogreSound(cue){
+      const buffer=ogreRecordings[cue];
+      if(!buffer||ctx.state!=='running')return;
+      const source=ctx.createBufferSource(),gain=ctx.createGain();
+      source.buffer=buffer;
+      gain.gain.value=master.gain.value;
+      source.connect(gain);gain.connect(dry);
+      source.start();
+    },
     lightningPending(){return lightningBuffer?undefined:lightningLoad;},
     setMode(mode){requested=mode;activate();},
     duck(duration){

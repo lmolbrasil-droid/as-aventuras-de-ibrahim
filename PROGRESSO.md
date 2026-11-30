@@ -329,3 +329,9 @@ A candidata para nova avaliação troca somente o recorte vocal e o aço de Wild
 ## Revisão 17 · reação, ataque do Ogro, espada, botões e vida
 
 Base `8774462950d85d5bf1fc1af864d13e3600ccab4f`. Ibrahim apresenta o escudo antes do golpe recebido e flexiona a parte superior do corpo no impacto, mantendo o cálculo de dano. A clava e o braço de ataque do Ogro usam pixels da pose original em uma camada articulada. Os quadros de execução e recuperação do Corte Relâmpago receberam a lâmina íntegra da preparação. Os dois ícones superiores foram alinhados às áreas visíveis dos inferiores. Novos encontros começam com 64 HP para o Ogro e 80 HP para Arborian. Encontros já registrados preservam a vida e o máximo anteriores. A regressão local passou e a entrega aguarda avaliação.
+
+## Revisão 18 · ataque do Ogro
+
+Base `7db9cd1c90b66e6b9be28ba9152382c3fdac34b4`. A clava passou a mirar a borda do escudo de Ibrahim no quadro de impacto. O conjunto de ataque usa a arte aprovada dividida em tronco, braços e pernas. O deslocamento do tronco acompanha a transferência de peso. As pernas seguem o quadril e alternam o apoio sem girar o personagem inteiro.
+
+Os efeitos do Ogro usam quatro amostras mixadas a partir de fontes Kenney CC0 1.0 e camadas originais. Grunhido e ar são acionados na preparação e no início do balanço. A pisada acompanha o fim do avanço, e o contato sonoro coincide com o efeito visual e a aplicação do dano. As fontes e os créditos acompanham os arquivos de áudio. A avaliação no Android físico permanece pendente.

@@ -282,8 +282,9 @@ async function run(){
       }).observe(stage,{attributeFilter:['data-normal-strike','data-ogre-strike']});
       const startNoise=AudioBufferSourceNode.prototype.start;
       AudioBufferSourceNode.prototype.start=function(...args){
-        if(stage.dataset.ogreStrike&&[.55,.4,.29].some(seconds=>Math.abs(seconds-args[2])<.0001)){
-          ogreAudio.push([stage.dataset.ogreStrike,Number(args[2].toFixed(2))]);
+        const ms=Math.round(this.buffer?.duration*1000);
+        if(stage.dataset.ogreStrike&&[485,448,265,365].includes(ms)){
+          ogreAudio.push([stage.dataset.ogreStrike,ms]);
         }
         return startNoise.apply(this,args);
       };
@@ -303,7 +304,7 @@ async function run(){
     assert.ok(ogre[3][1]-ogre[1][1]>=950);
     assert.equal(ogre[2][2]-ogre[3][2],10);
     assert.ok(ogre[5][1]-ogre[1][1]>=2250);
-    assert.deepEqual(await page.evaluate(()=>ogreAudio),[['prepare',.55],['swing',.4],['impact',.29]]);
+    assert.deepEqual(await page.evaluate(()=>ogreAudio),[['prepare',485],['swing',448],['swing',265],['impact',365]]);
     const strikeTrace=await page.evaluate(()=>strikeTrace);
     assert.deepEqual(strikeTrace.map(beat=>beat[0]),['prepare','swing','impact','recover']);
     assert.deepEqual(strikeTrace.map(beat=>beat[2]),[64,64,48,48]);

@@ -55,7 +55,33 @@
     hitNumber(damage,'hero');
     refresh();
   }
+  function aimOgreClub(){
+    const art=$('ogreAttackArt'), hero=$('heroSprite').getBoundingClientRect();
+    const arena=scene.getBoundingClientRect();
+    const matrix=art.getScreenCTM();
+    if(!matrix||!hero.width||!arena.width)return;
+    // Left edge of the club head and the struck side of Ibrahim's shield,
+    // expressed in their source art coordinates.
+    const shoulder={x:151,y:253},club={x:268,y:25};
+    const heroScale=Math.min(hero.width/182,hero.height/153);
+    const contact=new DOMPoint(hero.left+(hero.width-182*heroScale)/2+120*heroScale,
+      hero.bottom-(153-99)*heroScale);
+    const target=contact.matrixTransform(matrix.inverse());
+    const reach=Math.hypot(club.x-shoulder.x,club.y-shoulder.y);
+    const dip=Math.max(0,target.y-shoulder.y-168);
+    const vertical=target.y-shoulder.y-dip;
+    const horizontal=-Math.sqrt(Math.max(0,reach**2-vertical**2));
+    const angle=(Math.atan2(vertical,horizontal)-Math.atan2(club.y-shoulder.y,club.x-shoulder.x))*180/Math.PI;
+    art.style.setProperty('--ogre-advance',String(target.x-shoulder.x-horizontal));
+    art.style.setProperty('--ogre-dip',String(dip));
+    art.style.setProperty('--ogre-contact',`${angle>180?angle-360:angle}deg`);
+    scene.style.setProperty('--ogre-hit-x',`${100*(contact.x-arena.left)/arena.width}%`);
+    scene.style.setProperty('--ogre-hit-y',`${100*(contact.y-arena.top)/arena.height}%`);
+  }
   async function ogreTurn(b,combat,damage,guarded,recoverFromHit){
+    const loading=forestMusic.ogreAudioPending();
+    if(loading)await loading;
+    if(current()!==b||!ready(b))return;
     if(recoverFromHit){
       scene.dataset.ogreStrike='regroup';
       setEnemyPose('idle',0);
@@ -67,20 +93,24 @@
     scene.dataset.ogreStrike='prepare';
     scene.dataset.incoming='brace';
     setEnemyPose('attack',0);
+    aimOgreClub();
     forestMusic.duck(2.5);
-    sound('ogre-growl');
+    forestMusic.ogreSound('growl');
     await wait(500);
 
     scene.dataset.ogreStrike='swing';
-    sound('ogre-swing');
-    await wait(500);
+    forestMusic.ogreSound('swing');
+    await wait(425);
+    forestMusic.ogreSound('step');
+    await wait(75);
 
+    aimOgreClub();
     scene.dataset.ogreStrike='impact';
     scene.dataset.incoming='impact';
     setHeroPose(guarded?'defend':'hurt',0);
     effect.dataset.guard=guarded?'on':'';
-    sound(guarded?'ogre-parry':'ogre-crush');
     applyEnemyImpact(b,combat,damage);
+    forestMusic.ogreSound('shield');
     story(guarded?'O escudo bloqueou 60% do golpe. Ibrahim perdeu '+damage+' de vida.':'A clava atingiu Ibrahim. −'+damage+' de vida.');
     await wait(600);
 
