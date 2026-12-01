@@ -48,9 +48,10 @@ window.forestMusic = (() => {
     .then(response=>{if(!response.ok)throw Error('Arquivo de áudio indisponível');return response.arrayBuffer();})
     .catch(error=>{console.warn('Corte Relâmpago:',error.message);});
   const ogreRecordings={growl:null,swing:null,step:null,shield:null};
+  const ogreLevels={growl:.51,swing:.94,step:.66,shield:.67};
   const ogreBytes=Object.keys(ogreRecordings).map(async cue=>{
     try{
-      const response=await fetch('assets/ogre-r18/'+cue+'.wav');
+      const response=await fetch('assets/ogre-r18/bosque-profundo/'+cue+'.wav');
       if(!response.ok)throw Error('Arquivo de áudio indisponível');
       return {cue,bytes:await response.arrayBuffer()};
     }catch(error){console.warn('Ataque do Ogro:',cue,error.message);}
@@ -315,19 +316,28 @@ window.forestMusic = (() => {
       if(!buffer||ctx.state!=='running')return;
       const source=ctx.createBufferSource(),gain=ctx.createGain();
       source.buffer=buffer;
-      gain.gain.value=master.gain.value;
-      source.connect(gain);gain.connect(dry);
+      gain.gain.value=ogreLevels[cue];
+      source.connect(gain);
+      if(cue==='shield'){
+        // Emphasize the shield strike in the range that small speakers reproduce.
+        const presence=ctx.createBiquadFilter();
+        presence.type='peaking';
+        presence.frequency.value=1450;
+        presence.Q.value=.82;
+        presence.gain.value=3;
+        gain.connect(presence);presence.connect(dry);
+      }else gain.connect(dry);
       source.start();
     },
     lightningPending(){return lightningBuffer?undefined:lightningLoad;},
     setMode(mode){requested=mode;activate();},
-    duck(duration){
+    duck(duration,level=.61){
       if(!ctx||ctx.state!=='running')return;
       const now=ctx.currentTime;
       scoreBus.gain.cancelScheduledValues(now);
       scoreBus.gain.setValueAtTime(1,now);
-      scoreBus.gain.linearRampToValueAtTime(.61,now+.16);
-      scoreBus.gain.setValueAtTime(.61,now+duration-.35);
+      scoreBus.gain.linearRampToValueAtTime(level,now+.16);
+      scoreBus.gain.setValueAtTime(level,now+duration-.35);
       scoreBus.gain.linearRampToValueAtTime(1,now+duration);
     },
     effect(name){

@@ -301,9 +301,9 @@ async function run(){
     const ogre=await page.evaluate(()=>ogreTrace);
     assert.deepEqual(ogre.map(beat=>beat[0]),['regroup','prepare','swing','impact','return','settle']);
     assert.ok(ogre[1][1]-ogre[0][1]>=470);
-    assert.ok(ogre[3][1]-ogre[1][1]>=950);
+    assert.ok(Math.abs(ogre[3][1]-ogre[1][1]-600)<80);
     assert.equal(ogre[2][2]-ogre[3][2],10);
-    assert.ok(ogre[5][1]-ogre[1][1]>=2250);
+    assert.ok(Math.abs(ogre[5][1]-ogre[1][1]-1600)<120);
     assert.deepEqual(await page.evaluate(()=>ogreAudio),[['prepare',485],['swing',448],['swing',265],['impact',365]]);
     const strikeTrace=await page.evaluate(()=>strikeTrace);
     assert.deepEqual(strikeTrace.map(beat=>beat[0]),['prepare','swing','impact','recover']);
@@ -411,8 +411,8 @@ async function run(){
       const data=new Uint8Array(a.frequencyBinCount);a.getByteFrequencyData(data);return data.every(v=>v<6);
     });
     assert.ok(await page.evaluate(async()=>{
-      const cache=await caches.open('ibrahim-v159-phase1-r11');
-      return !!(await cache.match('./index.html'))&&!!(await cache.match('./scripts/phase1-world.js?v=11'));
+      const cache=await caches.open('ibrahim-v160-phase1-r12');
+      return !!(await cache.match('./index.html'))&&!!(await cache.match('./scripts/phase1-world.js?v=12'));
     }));
     const manifest=await context.request.get(url+'/manifest-v143.webmanifest');
     assert.equal(manifest.status(),200);

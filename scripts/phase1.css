@@ -346,40 +346,50 @@ body.world-open { overflow: hidden; }
 
 #ogreStrikeFx { position:absolute;inset:0;z-index:10;pointer-events:none; }
 #ogreStrikeFx::before,#ogreStrikeFx::after,#ogreStrikeFx i { position:absolute;content:"";opacity:0; }
-#battleScene[data-ogre-strike="prepare"] {transform-origin:77% 69%;animation:club-camera-in .5s both;}
-#battleScene[data-ogre-strike="prepare"] #ogreClubArm {animation:club-raise .5s cubic-bezier(.23,.6,.22,1) both;}
-#battleScene[data-ogre-strike="swing"] {transform-origin:77% 69%;animation:club-camera-swing .5s both;}
-#battleScene[data-ogre-strike="swing"] #ogreClubArm {animation:club-swing .5s cubic-bezier(.56,.08,.24,1) both;}
-#battleScene[data-ogre-strike="impact"] {transform-origin:77% 69%;animation:club-camera-hit .6s ease-out both;}
-#battleScene[data-ogre-strike="impact"] #ogreClubArm {animation:club-follow .6s ease-out both;}
-#battleScene[data-ogre-strike="return"] {transform-origin:77% 69%;animation:club-camera-out .7s ease-in-out both;}
-#battleScene[data-ogre-strike="return"] #ogreClubArm {animation:club-return .7s ease-in-out both;}
+#battleScene[data-ogre-strike="prepare"] {transform-origin:77% 69%;animation:club-camera-in .36s both;}
+#battleScene[data-ogre-strike="prepare"] #ogreClubArm {animation:club-raise .36s cubic-bezier(.23,.6,.22,1) both;}
+#battleScene[data-ogre-strike="swing"] {transform-origin:77% 69%;animation:club-camera-swing .24s both;}
+#battleScene[data-ogre-strike="swing"] #ogreClubArm {animation:club-swing .24s cubic-bezier(.56,.08,.24,1) both;}
+#battleScene[data-ogre-strike="impact"] {transform-origin:77% 69%;animation:club-camera-hit .48s ease-out both;}
+#battleScene[data-ogre-strike="impact"] #ogreClubArm {animation:club-follow .48s ease-out both;}
+#battleScene[data-ogre-strike="return"] {transform-origin:77% 69%;animation:club-camera-out .52s ease-in-out both;}
+#battleScene[data-ogre-strike="return"] #ogreClubArm {animation:club-return .52s ease-in-out both;}
 [data-ogre-strike="prepare"] #ogreStrikeFx::before {
- inset:0;background:radial-gradient(ellipse at 74% 57%,transparent 19%,#23160fb0 85%);animation:forest-overlay-in .58s forwards;
+ inset:0;background:radial-gradient(ellipse at 74% 57%,transparent 19%,#23160fb0 85%);animation:forest-overlay-in .36s forwards;
 }
-[data-ogre-strike="swing"] #ogreStrikeFx::before {
- inset:14% 10% 11% 20%;border-radius:50%;
- background:conic-gradient(from 190deg,transparent 0 16%,#6b331b00 22%,#a66331b8 30%,#ffe4a0de 34%,transparent 44%);
- filter:drop-shadow(0 0 9px #a95730);animation:club-arc .5s ease-out both;
+/* The trail rides the actual club, through the arm and torso transforms. */
+#ogreClubTrail {opacity:0;pointer-events:none;}
+[data-ogre-strike="swing"] #ogreClubTrail {animation:club-trail .24s ease-out both;}
+@keyframes club-trail {0%{opacity:0} 35%,100%{opacity:1}}
+[data-ogre-strike="impact"] #ogreStrikeFx::before,
+[data-ogre-strike="impact"] #ogreStrikeFx::after {
+ left:var(--ogre-hit-x,31%);top:var(--ogre-hit-y,72%);
 }
 [data-ogre-strike="impact"] #ogreStrikeFx::before {
- left:calc(var(--ogre-hit-x,31%) - 12%);top:calc(var(--ogre-hit-y,72%) - 12%);width:24%;height:24%;
- background:radial-gradient(ellipse,#fff2be 0%,#c38554a0 37%,transparent 72%);
- animation:club-dust .58s ease-out both;
+ width:40px;height:40px;border:2px solid #ffe4a0;border-radius:50%;
+ box-shadow:0 0 6px #fabb55;
+ animation:shield-wave .24s ease-out both;
+}
+[data-ogre-strike="impact"] #ogreStrikeFx::after {
+ width:50px;height:50px;
+ background:radial-gradient(circle,#fff 0 13%,#fffae6 23%,#ffd46fbf 44%,transparent 70%);
+ animation:shield-flash .16s ease-out both;
 }
 [data-ogre-strike="impact"] #ogreStrikeFx i {
- left:var(--ogre-hit-x,31%);top:var(--ogre-hit-y,72%);width:6px;height:4px;background:#e1b888;border-radius:50%;
- animation:club-grit .6s ease-out both;
+ left:var(--ogre-hit-x,31%);top:var(--ogre-hit-y,72%);
+ width:13px;height:3px;border-radius:50%;background:#fff0a3;
+ box-shadow:0 0 3px #f9a92b;
+ animation:club-grit .26s ease-out both;
 }
-#ogreStrikeFx i:nth-child(1){--x:-76px;--y:-37px}
-#ogreStrikeFx i:nth-child(2){--x:-50px;--y:-56px}
-#ogreStrikeFx i:nth-child(3){--x:-18px;--y:-68px}
-#ogreStrikeFx i:nth-child(4){--x:18px;--y:-58px}
-#ogreStrikeFx i:nth-child(5){--x:41px;--y:-45px}
-#ogreStrikeFx i:nth-child(6){--x:64px;--y:-26px}
+#ogreStrikeFx i:nth-child(1){--x:-30px;--y:-14px;--spark-angle:24deg}
+#ogreStrikeFx i:nth-child(2){--x:-21px;--y:-27px;--spark-angle:58deg}
+#ogreStrikeFx i:nth-child(3){--x:6px;--y:-35px;--spark-angle:102deg}
+#ogreStrikeFx i:nth-child(4){--x:22px;--y:-26px;--spark-angle:-48deg}
+#ogreStrikeFx i:nth-child(5){--x:33px;--y:0px;--spark-angle:0deg}
+#ogreStrikeFx i:nth-child(6){--x:23px;--y:19px;--spark-angle:40deg}
 @keyframes club-camera-in {to{transform:scale(1.1)}}
 @keyframes club-camera-swing {from{transform:scale(1.1)}to{transform:translateX(3%) scale(1.13)}}
-@keyframes club-camera-hit {0%,100%{transform:translateX(3%) scale(1.13)} 11%{transform:translate(1%,-1%) scale(1.14)} 27%{transform:translate(4%,1%) scale(1.13)}}
+@keyframes club-camera-hit {0%,16%,48%,100%{transform:translateX(3%) scale(1.13)} 21%{transform:translateX(3%) translate(-3px,2px) scale(1.13)} 31%{transform:translateX(3%) translate(2px,-1px) scale(1.13)} 40%{transform:translateX(3%) translate(-1px,0) scale(1.13)}}
 @keyframes club-camera-out {from{transform:translateX(3%) scale(1.13)}to{transform:none}}
 @keyframes club-raise {from{transform:rotate(-80deg)} to{transform:rotate(0deg)}}
 #battleScene[data-ogre-strike="regroup"] #gameMonster {animation:ogre-rebalance .5s ease-out both;}
@@ -387,9 +397,9 @@ body.world-open { overflow: hidden; }
 @keyframes club-swing {from{transform:rotate(0deg)} to{transform:rotate(var(--ogre-contact,-130deg))}}
 @keyframes club-follow {0%,16%{transform:rotate(var(--ogre-contact,-130deg))} 100%{transform:rotate(calc(var(--ogre-contact,-130deg) + 13deg))}}
 @keyframes club-return {from{transform:rotate(calc(var(--ogre-contact,-130deg) + 13deg))} to{transform:rotate(-80deg)}}
-@keyframes club-arc {from{opacity:0;transform:translate(23%,-16%) rotate(-27deg)} 51%,84%{opacity:1}to{opacity:.25;transform:translate(-28%,14%) rotate(28deg)}}
-@keyframes club-dust {from{opacity:.92;transform:scale(.49)}to{opacity:0;transform:scale(1.5,1.16)}}
-@keyframes club-grit {from{opacity:1}to{opacity:0;transform:translate(var(--x),var(--y)) rotate(112deg)}}
+@keyframes shield-wave {from{opacity:.84;transform:translate(-50%,-50%) scale(.37)}to{opacity:0;transform:translate(-50%,-50%) scale(1.45)}}
+@keyframes shield-flash {0%,24%{opacity:1;transform:translate(-50%,-50%) scale(.78)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.1)}}
+@keyframes club-grit {from{opacity:1;transform:translate(-50%,-50%) rotate(var(--spark-angle)) scale(.65)}to{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--spark-angle)) scale(.38)}}
 
 .ogre-stars { position:absolute;inset:auto auto 59% 28%;display:none;width:40%;height:19%;pointer-events:none; }
 .ogre-fallen #gameMonster[data-boss="ogre"] { animation:club-collapse .6s ease-out both!important; }
@@ -584,7 +594,7 @@ body.world-open { overflow: hidden; }
 #battleScene[data-ogre-strike] #gameMonster.enemy-pose-attack #enemySprite {visibility:hidden;}
 #battleScene[data-ogre-strike] #gameMonster.enemy-pose-attack #ogreAttackArt {display:block;}
 #battleScene[data-incoming] #gameHero {animation:none;}
-#battleScene[data-incoming="impact"] #heroSprite[src$="/defend.webp"] {animation:shield-contact .14s step-end;}
+#battleScene[data-incoming="impact"]:not([data-ogre-strike]) #heroSprite[src$="/defend.webp"] {animation:shield-contact .14s step-end;}
 @keyframes shield-contact { from {content:url("../assets/combat-r17/ibrahim-shield-impact.webp");} }
 @media(prefers-reduced-motion:reduce){
   #battleScene[data-ogre-strike] #ogreClubArm,#battleScene[data-incoming="impact"] #heroSprite {animation:none;}
@@ -613,13 +623,13 @@ body.world-open { overflow: hidden; }
     skewX(atan2(calc(var(--foot-x) - var(--ogre-x)),var(--leg-height)))
     scaleY(calc(var(--leg-height) / 190));
 }
-#battleScene[data-ogre-strike="prepare"] #ogreAttackArt {animation:ogre-brace .5s ease both;}
-#battleScene[data-ogre-strike="swing"] #ogreAttackArt {animation:ogre-step .5s ease both;}
-#battleScene[data-ogre-strike="impact"] #ogreAttackArt {animation:ogre-land .6s ease-out both;}
-#battleScene[data-ogre-strike="return"] #ogreAttackArt {animation:ogre-reset .7s ease both;}
-#battleScene[data-ogre-strike="swing"] #ogreFreeArm {animation:ogre-free-step .5s ease both;}
+#battleScene[data-ogre-strike="prepare"] #ogreAttackArt {animation:ogre-brace .36s ease both;}
+#battleScene[data-ogre-strike="swing"] #ogreAttackArt {animation:ogre-step .24s ease both;}
+#battleScene[data-ogre-strike="impact"] #ogreAttackArt {animation:ogre-land .48s ease-out both;}
+#battleScene[data-ogre-strike="return"] #ogreAttackArt {animation:ogre-reset .52s ease both;}
+#battleScene[data-ogre-strike="swing"] #ogreFreeArm {animation:ogre-free-step .24s ease both;}
 #battleScene[data-ogre-strike="impact"] #ogreFreeArm {transform:rotate(10deg);}
-#battleScene[data-ogre-strike="return"] #ogreFreeArm {animation:ogre-free-return .7s ease both;}
+#battleScene[data-ogre-strike="return"] #ogreFreeArm {animation:ogre-free-return .52s ease both;}
 @keyframes ogre-brace {
   0%{--ogre-x:0;--ogre-y:6;--ogre-front-x:0;--ogre-front-lift:0;}
   35%{--ogre-x:0;--ogre-y:18;--ogre-front-x:0;--ogre-front-lift:0;}
@@ -649,4 +659,35 @@ body.world-open { overflow: hidden; }
   #battleScene[data-ogre-strike] :is(#ogreAttackArt,#ogreFreeArm) {animation:none;}
   #battleScene[data-ogre-strike="impact"] #ogreAttackArt {--ogre-x:var(--ogre-advance);--ogre-y:var(--ogre-dip);}
   #battleScene[data-ogre-strike="impact"] #ogreClubArm {transform:rotate(var(--ogre-contact));}
+}
+
+
+/* Hold actual contact before the shield arm yields. Recover within the existing turn. */
+#battleScene[data-ogre-strike="impact"] {
+  --ogre-hero-apoio:url("../assets/ogre-r18/refinamento-02/normal-apoio.webp");
+  --ogre-hero-impacto:url("../assets/ogre-r18/refinamento-02/normal-impacto.webp");
+  --ogre-hero-retorno:url("../assets/ogre-r18/refinamento-02/normal-retorno.webp");
+  --ogre-hero-assenta:url("../assets/ogre-r18/refinamento-02/normal-assenta.webp");
+}
+#battleScene[data-ogre-strike="impact"]:has(#forestImpact[data-guard="on"]) {
+  --ogre-hero-apoio:url("../assets/ogre-r18/refinamento-02/defesa-apoio.webp");
+  --ogre-hero-impacto:url("../assets/ogre-r18/refinamento-02/defesa-impacto.webp");
+  --ogre-hero-retorno:url("../assets/ogre-r18/refinamento-02/defesa-retorno.webp");
+  --ogre-hero-assenta:url("../assets/ogre-r18/refinamento-02/defesa-assenta.webp");
+}
+#battleScene[data-ogre-strike="impact"][data-ogre-reaction] #heroSprite[src$="/defend.webp"] {
+  animation:ogre-shield-reaction .48s steps(1,end) both;
+}
+@keyframes ogre-shield-reaction {
+  0%{content:var(--ogre-hero-apoio);}
+  16%{content:var(--ogre-hero-impacto);}
+  66%{content:var(--ogre-hero-retorno);}
+  83%,100%{content:var(--ogre-hero-assenta);}
+}
+@media(prefers-reduced-motion:reduce){
+  #battleScene[data-ogre-strike="impact"][data-ogre-reaction] #heroSprite[src$="/defend.webp"] {animation:none;}
+  [data-ogre-strike="swing"] #ogreClubTrail,
+  [data-ogre-strike="impact"] #ogreStrikeFx::before,
+  [data-ogre-strike="impact"] #ogreStrikeFx::after,
+  [data-ogre-strike="impact"] #ogreStrikeFx i {animation:none;}
 }

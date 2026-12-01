@@ -3,6 +3,13 @@
   const $=id=>document.getElementById(id);
   const scene=$('battleScene'),effect=$('forestImpact'),modal=$('battleBagModal');
   const sleepId='sleepCandy';
+  const ogreReactionImages=[];
+  for(const stance of ['normal','defesa'])for(const pose of ['apoio','impacto','retorno','assenta']){
+    const image=new Image();
+    image.src='assets/ogre-r18/refinamento-02/'+stance+'-'+pose+'.webp';
+    ogreReactionImages.push(image);
+  }
+  const ogreReactionReady=Promise.all(ogreReactionImages.map(image=>image.decode())).then(()=>true,()=>false);
   const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
   const current=()=>data.game.dailyBattle[todayKey];
   let busy=false;
@@ -57,7 +64,7 @@
   }
   function aimOgreClub(){
     const art=$('ogreAttackArt'), hero=$('heroSprite').getBoundingClientRect();
-    const arena=scene.getBoundingClientRect();
+    const arena=$('ogreStrikeFx').getBoundingClientRect();
     const matrix=art.getScreenCTM();
     if(!matrix||!hero.width||!arena.width)return;
     // Left edge of the club head and the struck side of Ibrahim's shield,
@@ -79,6 +86,7 @@
     scene.style.setProperty('--ogre-hit-y',`${100*(contact.y-arena.top)/arena.height}%`);
   }
   async function ogreTurn(b,combat,damage,guarded,recoverFromHit){
+    const reactionReady=await ogreReactionReady;
     const loading=forestMusic.ogreAudioPending();
     if(loading)await loading;
     if(current()!==b||!ready(b))return;
@@ -88,41 +96,42 @@
       story('O Ogro recupera o equilíbrio.');
       await wait(500);
     }
-    if(guarded)setHeroPose('defend',0);
+    scene.dataset.incoming='brace';
+    setHeroPose(guarded?'defend':'idle',0);
+    await $('heroSprite').decode().catch(()=>{});
+    if(current()!==b||!ready(b))return;
     story('O Ogro ergueu sua clava.');
     scene.dataset.ogreStrike='prepare';
-    scene.dataset.incoming='brace';
     setEnemyPose('attack',0);
     aimOgreClub();
-    forestMusic.duck(2.5);
+    forestMusic.duck(1.1,.34);
     forestMusic.ogreSound('growl');
-    await wait(500);
+    await wait(360);
 
     scene.dataset.ogreStrike='swing';
     forestMusic.ogreSound('swing');
-    await wait(425);
+    await wait(204);
     forestMusic.ogreSound('step');
-    await wait(75);
+    await wait(36);
 
     aimOgreClub();
     scene.dataset.ogreStrike='impact';
     scene.dataset.incoming='impact';
     setHeroPose(guarded?'defend':'hurt',0);
+    scene.toggleAttribute('data-ogre-reaction',reactionReady);
     effect.dataset.guard=guarded?'on':'';
     applyEnemyImpact(b,combat,damage);
     forestMusic.ogreSound('shield');
     story(guarded?'O escudo bloqueou 60% do golpe. Ibrahim perdeu '+damage+' de vida.':'A clava atingiu Ibrahim. −'+damage+' de vida.');
-    await wait(600);
+    await wait(480);
 
     scene.dataset.ogreStrike='return';
-    await wait(700);
+    await wait(520);
     delete scene.dataset.incoming;
     setEnemyPose('idle',0);
     if(combat.hp&&!guarded)setHeroPose('idle',0);
     scene.dataset.ogreStrike='settle';
     effect.dataset.guard='';
-    await wait(800);
-    delete scene.dataset.ogreStrike;
     if(!combat.hp)window.forestWorld.resolveBattle(b);
   }
 
@@ -175,6 +184,7 @@
       delete scene.dataset.companionPose;
       delete scene.dataset.normalStrike;
       delete scene.dataset.ogreStrike;
+      scene.removeAttribute('data-ogre-reaction');
       delete scene.dataset.incoming;
       effect.dataset.cue='';effect.dataset.guard='';
       busy=false;

@@ -335,3 +335,21 @@ Base `8774462950d85d5bf1fc1af864d13e3600ccab4f`. Ibrahim apresenta o escudo ante
 Base `7db9cd1c90b66e6b9be28ba9152382c3fdac34b4`. A clava passou a mirar a borda do escudo de Ibrahim no quadro de impacto. O conjunto de ataque usa a arte aprovada dividida em tronco, braços e pernas. O deslocamento do tronco acompanha a transferência de peso. As pernas seguem o quadril e alternam o apoio sem girar o personagem inteiro.
 
 Os efeitos do Ogro usam quatro amostras mixadas a partir de fontes Kenney CC0 1.0 e camadas originais. Grunhido e ar são acionados na preparação e no início do balanço. A pisada acompanha o fim do avanço, e o contato sonoro coincide com o efeito visual e a aplicação do dano. As fontes e os créditos acompanham os arquivos de áudio. A avaliação no Android físico permanece pendente.
+
+### Revisão 18 · refinamento 01 do impacto do Ogro
+
+Base `5334991e1e6dd9f27f01aae952ff491a42d9621a`. Quatro poses derivadas da arte de Defesa apresentam esforço facial, flexão dos joelhos, recuo do tronco e amortecimento do braço do escudo. A pose de contato preserva a borda do escudo e os pés. O impacto pausa a ação visual por 72 ms, seguido de vibração curta e retorno. Faíscas e brilho partem da borda do escudo. Tempo de turno, cálculo de dano e comandos continuam com as regras da R18.
+
+A captura da R18 confirmou os quatro WAVs na saída local. O impacto tinha mais pico que os demais efeitos, porém menos energia sustentada que o grunhido em parte das capturas. No refinamento, os WAVs permanecem intactos. O Ogro usa ganhos por efeito, presença em 1,45 kHz no impacto e redução temporária da trilha, restaurada após a pancada. A verificação offline observou a entrega e a decodificação dos quatro WAVs. A causa específica no Android físico e a avaliação perceptiva ainda dependem do aparelho.
+
+### Revisão 18 · refinamento 02 do impacto do Ogro
+
+O golpe normal e a Defesa têm sequências próprias de contato, compressão e recuperação. A reação reconstrói a expressão, os joelhos, o tronco e o braço do escudo, com apoio dos pés e contato da clava no escudo. A pausa de 96 ms e a pose principal de 264 ms destacam a pancada sem alterar o dano ou o tempo do turno.
+
+Três alternativas de áudio foram testadas em cópias locais, com gravação da saída real do Chromium e verificação offline. A escolha de qual alternativa integrar permanece pendente. A regressão local passou e as evidências foram preparadas para `revisao-18/refinamento-02/`.
+
+### Revisão 18 · refinamento 03 do ataque do Ogro
+
+Ataque de 1,60 s, com balanço de 240 ms. O rastro dourado acompanha a clava pela mesma transformação SVG. No contato com o escudo, aos 600 ms, o clarão branco-dourado, a onda curta e as faíscas coincidem com o som, a reação de Ibrahim e a aplicação do dano. Os quadros distintos de Defesa e golpe normal do Refinamento 02 permanecem. A pose base é decodificada antes da preparação e a transição de recuperação mantém a imagem de Ibrahim.
+
+Os quatro WAVs originais da alternativa C, Bosque profundo, foram integrados com novos pontos de início e sem alteração de velocidade ou tom. Os arquivos e suas licenças integram o cache offline. A reprodução e o contato foram verificados localmente em sete cenários de Chromium, incluindo dois offline. As evidências ficam em `revisao-18/refinamento-03/` e aguardam avaliação em Android físico.
