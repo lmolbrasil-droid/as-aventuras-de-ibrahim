@@ -353,3 +353,21 @@ Três alternativas de áudio foram testadas em cópias locais, com gravação da
 Ataque de 1,60 s, com balanço de 240 ms. O rastro dourado acompanha a clava pela mesma transformação SVG. No contato com o escudo, aos 600 ms, o clarão branco-dourado, a onda curta e as faíscas coincidem com o som, a reação de Ibrahim e a aplicação do dano. Os quadros distintos de Defesa e golpe normal do Refinamento 02 permanecem. A pose base é decodificada antes da preparação e a transição de recuperação mantém a imagem de Ibrahim.
 
 Os quatro WAVs originais da alternativa C, Bosque profundo, foram integrados com novos pontos de início e sem alteração de velocidade ou tom. Os arquivos e suas licenças integram o cache offline. A reprodução e o contato foram verificados localmente em sete cenários de Chromium, incluindo dois offline. As evidências ficam em `revisao-18/refinamento-03/` e aguardam avaliação em Android físico.
+
+## Revisão 19 · reconstrução do Ataque Duplo
+
+Base `cf30f47a1b5977ea5cc90df3ad9c2b04575d0ca7`. Cinco poses novas de Ibrahim e cinco do cachorro compõem preparação conjunta, avanço e corte, salto, pouso e retorno em cerca de 2,6 s. O contato usa a silhueta da arte do adversário na posição em que ela é exibida. Os marcos nominais do dano são 820 e 1.470 ms. Os valores e a regra de uso se mantêm. O clarão dourado da espada e a onda verde-água do cachorro têm reações distintas do alvo.
+
+Três alternativas originais com gravações CC0 foram testadas em Chromium com a música da batalha. Aço e patas é a mixagem local provisória e está no cache offline. O latido foi sintetizado. Evidências, licenças e medições de Ogro e Arborian ficam em `revisao-19/ataque-duplo/`. A seleção do áudio e a aprovação visual permanecem pendentes.
+
+### R19 · Refinamento 01 do Ataque Duplo
+
+A sequência dura 3,10 s. Ibrahim e o cachorro começam juntos com energia dourada e verde-água. A carga do cachorro continua até a investida, que dura 260 ms. O corte aos 940 ms usa a espada dos quadros oficiais, clarão dourado e faíscas. O contato das patas aos 1.740 ms acrescenta onda e recuo maior do inimigo. As sete poses do cachorro seguem a largura de referência da R18 e mantêm o apoio no chão no pouso e no retorno.
+
+Três novas alternativas foram mixadas com latidos e rosnados de gravações com licença verificada, incluindo CC BY 4.0 e CC0. A opção A permanece provisória no jogo local e no cache offline. O planejamento oficial foi consultado. As evidências e os resultados de Ogro e Arborian ficam em `revisao-19/ataque-duplo/refinamento-01/`, para avaliação visual e sonora.
+
+### R19 · Refinamento 02 do Ataque Duplo
+
+O cachorro usa energia azul elétrico na preparação, na investida e no impacto. O núcleo do clarão foi reduzido para deixar o corpo visível. Quatro poses receberam ajustes apenas nos olhos e na boca, com canal alfa preservado. As poses de pouso e retorno conservaram a expressão amigável.
+
+A mixagem C, Eco do Guardião, foi integrada byte a byte e entrou no cache offline. A pose `assets/ogre-r8/hurt.webp` perdeu somente um componente isolado de 553 pixels da borda esquerda, identificado como o fragmento suspenso. As camadas de ataque da clava da R18 permanecem intactas. Duração de 3,10 s, coreografia, dano e regras preservados. A Bíblia de Desenvolvimento no repositório privado foi consultada. Evidências em `revisao-19/ataque-duplo/refinamento-02/`.

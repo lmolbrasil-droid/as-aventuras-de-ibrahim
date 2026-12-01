@@ -455,8 +455,8 @@ body.world-open { overflow: hidden; }
 /* The supplied poses carry more transparent padding than the previous art. */
 #ibrahimGame.in-encounter #gameHero img { scale:1.30; transform-origin:50% 100%; }
 #ibrahimGame.in-encounter #gameCompanion img { scale:1.65; transform-origin:50% 100%; }
-#ibrahimGame.in-encounter .battle-scene:not([data-normal-strike]):not([data-ogre-strike]):is(:not([data-motion]),[data-motion=""]) #gameHero,
-#ibrahimGame.in-encounter .battle-scene:not([data-normal-strike]):not([data-ogre-strike]):is(:not([data-motion]),[data-motion=""]) #gameCompanion,
+#ibrahimGame.in-encounter .battle-scene:not([data-normal-strike]):not([data-ogre-strike]):not([data-double]):is(:not([data-motion]),[data-motion=""]) #gameHero,
+#ibrahimGame.in-encounter .battle-scene:not([data-normal-strike]):not([data-ogre-strike]):not([data-double]):is(:not([data-motion]),[data-motion=""]) #gameCompanion,
 #ibrahimGame.in-encounter .battle-scene #gameMonster:not([class*="enemy-pose-"]) {
   animation:none;
 }
@@ -690,4 +690,174 @@ body.world-open { overflow: hidden; }
   [data-ogre-strike="impact"] #ogreStrikeFx::before,
   [data-ogre-strike="impact"] #ogreStrikeFx::after,
   [data-ogre-strike="impact"] #ogreStrikeFx i {animation:none;}
+}
+
+/* Ataque Duplo. The coordinates are solved from the visible sprites per encounter. */
+#battleScene[data-double] :is(#gameHero,#gameCompanion) {animation:none;will-change:transform}
+#battleScene[data-double] #gameHero {z-index:6}
+#battleScene[data-double] #gameCompanion {z-index:7}
+#battleScene[data-double="approach"] #gameHero {animation:double-hero-enter .36s cubic-bezier(.42,.14,.35,1) both}
+#battleScene[data-double="blade"] #gameHero {animation:double-hero-exit .36s ease-out both}
+#battleScene[data-double="leap"] #gameCompanion {animation:double-dog-enter .26s cubic-bezier(.28,.55,.65,1) both}
+#battleScene[data-double="paws"] #gameCompanion {animation:double-dog-land .44s ease-out both}
+#battleScene[data-double="finish"] #gameCompanion {animation:double-dog-reset .6s ease-out both}
+#battleScene[data-double] #gameMonster {animation:none}
+#battleScene[data-double="blade"] #gameMonster.enemy-pose-hurt {animation:double-recoil .32s ease-out both;--recoil:8px;--lean:3deg}
+#battleScene[data-double="paws"] #gameMonster.enemy-pose-hurt {animation:double-recoil .44s ease-out both;--recoil:23px;--lean:8deg}
+@keyframes double-hero-enter {
+  0%{transform:none}
+  46%{transform:translate(calc(var(--blade-x) * .4),calc(var(--blade-y) * .45 - 3px))}
+  100%{transform:translate(var(--blade-x),var(--blade-y))}
+}
+@keyframes double-hero-exit {
+  0%,19%{transform:translate(var(--blade-x),var(--blade-y))}
+  56%{transform:translate(calc(var(--blade-x) * .55),-3px)}
+  100%{transform:none}
+}
+@keyframes double-dog-enter {
+  0%{transform:none}
+  44%{transform:translate(calc(var(--paws-x) * .45),calc(var(--paws-y) * .65 - 22px))}
+  100%{transform:translate(var(--paws-x),var(--paws-y))}
+}
+@keyframes double-dog-land {
+  0%,16%{transform:translate(var(--paws-x),var(--paws-y))}
+  45%{transform:translate(calc(var(--paws-x) * .87),calc(var(--paws-y) * .28))}
+  100%{transform:translate(calc(var(--paws-x) * .71),0)}
+}
+@keyframes double-dog-reset {
+  0%{transform:translateX(calc(var(--paws-x) * .71))}
+  42%{transform:translate(calc(var(--paws-x) * .4),-4px)}
+  100%{transform:none}
+}
+@keyframes double-recoil {
+  0%,100%{transform:none}
+  23%{transform:translateX(var(--recoil)) rotate(var(--lean))}
+  64%{transform:translateX(calc(var(--recoil) * .3)) rotate(calc(var(--lean) * .25))}
+}
+
+#doubleAttackFx {position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:9}
+#doubleAttackFx :is(b,i) {position:absolute;opacity:0;display:block}
+#doubleAttackFx b {transform:translate(-50%,-50%)}
+[data-double="charge"] #doubleAttackFx b {left:var(--lead-x);top:var(--lead-y);width:66px;height:66px;border-radius:50%;
+  background:radial-gradient(circle,transparent 44%,#f2d7926e 50%,transparent 69%);animation:double-charge .58s ease-in both}
+@keyframes double-charge {0%{opacity:0;transform:translate(-50%,-50%) scale(1.55)}
+  62%{opacity:.92}100%{opacity:.95;transform:translate(-50%,-50%) scale(.58)}}
+[data-double="approach"] #doubleAttackFx b {left:var(--blade-start-x);top:var(--blade-start-y);width:clamp(48px,15vw,93px);height:clamp(30px,10vw,57px);
+  border-radius:52%;border-top:5px solid #fff1b7;border-right:2px solid #fff7df;
+  box-shadow:0 -4px 7px #ffa53da3,inset 0 3px 4px #ffca6d;
+  filter:drop-shadow(0 0 6px #fdad4c);animation:double-ribbon .36s cubic-bezier(.42,.14,.35,1) both}
+@keyframes double-ribbon {
+  0%,33%{opacity:0;transform:translate(-74%,-50%) rotate(-72deg) scale(.62)}
+  61%{opacity:1}
+  100%{opacity:.98;transform:translate(calc(var(--blade-x) - 74%),calc(var(--blade-y) - 50%)) rotate(18deg)}
+}
+[data-double="blade"] #doubleAttackFx b, [data-double="paws"] #doubleAttackFx b {
+  left:var(--double-hit-x);top:var(--double-hit-y);width:62px;height:62px;border-radius:50%;
+  background:radial-gradient(circle,#fff 10%,#fff1c5 22%,#ffba595e 46%,transparent 68%);
+  animation:double-flash .22s ease-out both
+}
+[data-double="paws"] #doubleAttackFx b {
+  width:74px;height:74px;background:radial-gradient(circle,#eff8ffe0 3%,#8bc1ffb5 12%,#2d75ff80 25%,transparent 60%)
+}
+[data-double="paws"] #doubleAttackFx b+b {width:52px;height:52px;border:3px solid #79b5ff;box-shadow:0 0 8px #397aff90,inset 0 0 4px #5799ffaa;background:none;animation:double-wave .38s ease-out both}
+[data-double="blade"] #doubleAttackFx b+b {display:none}
+[data-double="charge"] #doubleAttackFx b+b {display:none}
+@keyframes double-flash {0%,23%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.2)}}
+@keyframes double-wave {from{opacity:.9;transform:translate(-50%,-50%) scale(.37)}to{opacity:0;transform:translate(-50%,-50%) scale(1.76)}}
+[data-double="blade"] #doubleAttackFx i,[data-double="paws"] #doubleAttackFx i {left:var(--double-hit-x);top:var(--double-hit-y);width:4px;height:4px;border-radius:50%;
+  background:#b1daff;box-shadow:0 0 4px currentColor;color:#4e86ff;animation:double-motes .35s ease-out both}
+#doubleAttackFx i:nth-of-type(1){--spark-x:-24px;--spark-y:-16px}
+#doubleAttackFx i:nth-of-type(2){--spark-x:8px;--spark-y:-30px}
+#doubleAttackFx i:nth-of-type(3){--spark-x:33px;--spark-y:-15px}
+#doubleAttackFx i:nth-of-type(4){--spark-x:27px;--spark-y:14px}
+#doubleAttackFx i:nth-of-type(5){--spark-x:-21px;--spark-y:17px}
+#doubleAttackFx i:nth-of-type(6){--spark-x:-26px;--spark-y:24px}
+#doubleAttackFx i:nth-of-type(7){--spark-x:37px;--spark-y:27px}
+#doubleAttackFx i:nth-of-type(8){--spark-x:-4px;--spark-y:-39px}
+[data-double="blade"] #doubleAttackFx i {background:#ffeab0;color:#ffc85d;--spread:.85;animation-duration:.25s}
+[data-double="blade"] #doubleAttackFx i:nth-of-type(n+6) {display:none}
+[data-double="paws"] #doubleAttackFx i {--spread:1.43}
+[data-double="paws"] #doubleAttackFx i:nth-of-type(even) {
+  width:11px;height:13px;border-radius:0;
+  background:linear-gradient(#d3ebff,#2977ff);
+  clip-path:polygon(52% 0,100% 0,65% 42%,83% 42%,13% 100%,40% 53%,17% 53%)
+}
+@keyframes double-motes {from{opacity:1}to{opacity:0;transform:translate(calc(var(--spark-x) * var(--spread)),calc(var(--spark-y) * var(--spread))) scale(.65)}}
+
+/* Separate companion layer: kept alive through Ibrahim's attack and carried on the jump. */
+#doubleDogEnergy {position:absolute;z-index:-1;pointer-events:none;left:50%;top:var(--dog-energy-y,57%);width:0;height:0}
+#doubleDogEnergy::before,#doubleDogEnergy::after,#doubleDogEnergy i {content:"";position:absolute;opacity:0}
+[data-double-charge] #doubleDogEnergy::before {
+  width:82px;height:66px;left:-41px;top:-35px;border-radius:45%;
+  background:radial-gradient(ellipse,transparent 39%,#286dff72 57%,#87baffad 62%,transparent 72%);
+  animation:double-dog-charge 1.48s cubic-bezier(.36,.13,.53,1) both
+}
+[data-double-charge] #doubleDogEnergy i {
+  width:4px;height:4px;left:var(--charge-x);top:var(--charge-y);border-radius:50%;
+  background:#a6d4ff;box-shadow:0 0 6px #3779ff;
+  animation:double-dog-mote .48s var(--charge-delay) infinite backwards
+}
+#doubleDogEnergy i:nth-child(1){--charge-x:-36px;--charge-y:22px;--charge-delay:.03s}
+#doubleDogEnergy i:nth-child(2){--charge-x:35px;--charge-y:15px;--charge-delay:.13s}
+#doubleDogEnergy i:nth-child(3){--charge-x:-29px;--charge-y:-4px;--charge-delay:.23s}
+#doubleDogEnergy i:nth-child(4){--charge-x:27px;--charge-y:31px;--charge-delay:.33s}
+#doubleDogEnergy i:nth-child(5){--charge-x:38px;--charge-y:-7px;--charge-delay:.43s}
+[data-double-charge] #doubleDogEnergy i:nth-child(even) {
+  width:10px;height:14px;border-radius:0;
+  background:linear-gradient(#c7e5ff,#266fff);
+  clip-path:polygon(52% 0,100% 0,65% 42%,83% 42%,13% 100%,40% 53%,17% 53%)
+}
+[data-double-charge][data-double="blade"] #doubleDogEnergy i {animation-duration:.3s}
+[data-double="leap"] #doubleDogEnergy::after {
+  right:3px;top:-12px;width:clamp(52px,20vw,118px);height:26px;border-radius:9% 60% 25% 66%;
+  background:linear-gradient(95deg,transparent,#2269ff50 46%,#8dcaff 96%);
+  transform-origin:right center;animation:double-dog-trail .26s ease-out both
+}
+@keyframes double-dog-trail {0%{opacity:.5;transform:rotate(-22deg) scaleX(.18)}
+  63%{opacity:1;transform:rotate(-14deg) scaleX(1)}
+  100%{opacity:.66;transform:rotate(-4deg) scaleX(.88)}}
+@keyframes double-dog-charge {0%{opacity:.26;transform:scale(.75)}
+  55%{opacity:.63;transform:scale(1.05)} 90%{opacity:1;transform:scale(1.26)}
+  100%{opacity:1;transform:scale(1.34)}}
+@keyframes double-dog-mote {0%{opacity:0;transform:translateY(6px)}
+  28%,70%{opacity:1}100%{opacity:0;transform:translateY(-27px) scale(.45)}}
+
+
+@media(prefers-reduced-motion:reduce){
+  #battleScene[data-double] :is(#gameHero,#gameCompanion,#gameMonster),#battleScene[data-double] #doubleAttackFx :is(b,i) {animation:none}
+  [data-double-charge] #doubleDogEnergy::before {animation:none;opacity:.65}
+  [data-double-charge] #doubleDogEnergy i,[data-double="leap"] #doubleDogEnergy::after {animation:none}
+  #battleScene[data-double="blade"] #gameHero {transform:translate(var(--blade-x),var(--blade-y))}
+  #battleScene[data-double="paws"] #gameCompanion {transform:translate(var(--paws-x),var(--paws-y))}
+  [data-double="blade"] #doubleAttackFx b:first-child,[data-double="paws"] #doubleAttackFx b:first-child {opacity:.56}
+}
+
+[data-double="charge"] #doubleAttackFx i:nth-of-type(-n+5) {
+  left:var(--lead-x);top:var(--lead-y);width:3px;height:3px;border-radius:50%;
+  background:#ffdf8a;box-shadow:0 0 5px #ffca60;animation:double-gold-mote .58s ease-in both
+}
+@keyframes double-gold-mote {
+  0%{opacity:0;transform:translate(calc(var(--spark-x) * 1.5),var(--spark-y))}
+  46%,74%{opacity:.93}
+  100%{opacity:0;transform:translate(calc(var(--spark-x) * .18),calc(var(--spark-y) * .18))}
+}
+#ibrahimGame.in-encounter #battleScene[data-double="leap"] #gameCompanion::before {
+  animation:double-paw-shadow-up .26s cubic-bezier(.28,.55,.65,1) both;
+}
+#ibrahimGame.in-encounter #battleScene[data-double="paws"] #gameCompanion::before {
+  animation:double-paw-shadow-down .44s ease-out both;
+}
+@keyframes double-paw-shadow-up {
+  0%{transform:skewX(-17deg)}
+  44%{transform:translateY(calc(var(--paws-y) * -.65 + 22px)) skewX(-17deg) scaleX(.83)}
+  100%{transform:translateY(calc(-1 * var(--paws-y))) skewX(-17deg) scaleX(.9)}
+}
+@keyframes double-paw-shadow-down {
+  0%,16%{transform:translateY(calc(-1 * var(--paws-y))) skewX(-17deg) scaleX(.9)}
+  45%{transform:translateY(calc(var(--paws-y) * -.28)) skewX(-17deg) scaleX(.94)}
+  100%{transform:skewX(-17deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  [data-double="charge"] #doubleAttackFx i:nth-of-type(-n+5) {animation:none}
+  #ibrahimGame.in-encounter #battleScene:is([data-double="leap"],[data-double="paws"]) #gameCompanion::before {animation:none}
 }

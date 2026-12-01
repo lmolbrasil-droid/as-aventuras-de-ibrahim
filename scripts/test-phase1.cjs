@@ -322,8 +322,8 @@ async function run(){
     assert.equal(await page.evaluate(()=>data.game.combat.hp),health);
     assert.match(await page.locator('#gameStory').textContent(),/despertou/);
     await page.locator('#doubleBtn').tap();
-    await page.waitForFunction(()=>document.querySelector('#forestImpact').dataset.cue==='slash');
-    await page.waitForFunction(()=>document.querySelector('#forestImpact').dataset.cue==='companion');
+    await page.waitForFunction(()=>document.querySelector('#battleScene').dataset.double==='blade');
+    await page.waitForFunction(()=>document.querySelector('#battleScene').dataset.double==='paws');
     await waitAsset(page,'ogre-r8/fallen.webp');
     await visible(page,'#battleVictory');
     await audioSignature(page);
@@ -411,8 +411,8 @@ async function run(){
       const data=new Uint8Array(a.frequencyBinCount);a.getByteFrequencyData(data);return data.every(v=>v<6);
     });
     assert.ok(await page.evaluate(async()=>{
-      const cache=await caches.open('ibrahim-v160-phase1-r12');
-      return !!(await cache.match('./index.html'))&&!!(await cache.match('./scripts/phase1-world.js?v=12'));
+      const cache=await caches.open('ibrahim-v163-phase1-r15');
+      return !!(await cache.match('./index.html'))&&!!(await cache.match('./scripts/phase1-world.js?v=15'));
     }));
     const manifest=await context.request.get(url+'/manifest-v143.webmanifest');
     assert.equal(manifest.status(),200);

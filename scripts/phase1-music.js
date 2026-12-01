@@ -47,6 +47,10 @@ window.forestMusic = (() => {
   const lightningBytes=fetch('assets/corte-relampago-fantasia-epica.wav')
     .then(response=>{if(!response.ok)throw Error('Arquivo de áudio indisponível');return response.arrayBuffer();})
     .catch(error=>{console.warn('Corte Relâmpago:',error.message);});
+  const doubleBytes=fetch('assets/double-r19/ataque-duplo.wav')
+    .then(response=>{if(!response.ok)throw Error('Arquivo de áudio indisponível');return response.arrayBuffer();})
+    .catch(error=>{console.warn('Ataque Duplo:',error.message);});
+  let doubleBuffer,doubleLoad;
   const ogreRecordings={growl:null,swing:null,step:null,shield:null};
   const ogreLevels={growl:.51,swing:.94,step:.66,shield:.67};
   const ogreBytes=Object.keys(ogreRecordings).map(async cue=>{
@@ -75,6 +79,9 @@ window.forestMusic = (() => {
       .then(bytes=>bytes&&ctx.decodeAudioData(bytes))
       .then(buffer=>{lightningBuffer=buffer;})
       .catch(error=>console.warn('Corte Relâmpago:',error.message));
+    doubleLoad=doubleBytes.then(bytes=>bytes&&ctx.decodeAudioData(bytes))
+      .then(buffer=>{doubleBuffer=buffer;})
+      .catch(error=>console.warn('Ataque Duplo:',error.message));
     ogreLoad=Promise.all(ogreBytes.map(async file=>{
       const recording=await file;
       if(!recording)return;
@@ -327,6 +334,15 @@ window.forestMusic = (() => {
         presence.gain.value=3;
         gain.connect(presence);presence.connect(dry);
       }else gain.connect(dry);
+      source.start();
+    },
+    doublePending(){return doubleBuffer?undefined:doubleLoad;},
+    doubleStrike(){
+      if(!doubleBuffer||ctx.state!=='running')return;
+      const source=ctx.createBufferSource(),gain=ctx.createGain();
+      source.buffer=doubleBuffer;
+      gain.gain.value=.69;
+      source.connect(gain);gain.connect(dry);
       source.start();
     },
     lightningPending(){return lightningBuffer?undefined:lightningLoad;},

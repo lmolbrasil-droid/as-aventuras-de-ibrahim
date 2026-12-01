@@ -180,6 +180,7 @@
     busy=true;refresh();
     try{await action(b);}
     finally{
+      clearDouble();
       scene.dataset.motion='';
       delete scene.dataset.companionPose;
       delete scene.dataset.normalStrike;
@@ -230,29 +231,138 @@
       await enemyTurn(b,true);
     });
   }
+  const doubleArt={hero:[182,153],dog:[185,121]};
+  const doubleTip={hero:[134,74],dog:[134,71]};
+  const doubleImages=['hero-brace','hero-step','hero-cut','hero-follow','hero-recover',
+    'dog-coil','dog-prime','dog-spring','dog-strike','dog-land','dog-return','dog-step'].map(pose=>{
+    const image=new Image();
+    image.src='assets/double-r19/'+pose+'.webp';
+    return image;
+  });
+  const doubleReady=Promise.allSettled(doubleImages.map(image=>image.decode()));
+
+  function spritePoint(image,width,height,x,y){
+    const box=image.getBoundingClientRect();
+    const scale=Math.min(box.width/width,box.height/height);
+    return {x:box.left+(box.width-width*scale)/2+x*scale,y:box.bottom-(height-y)*scale};
+  }
+  async function doubleTargets(){
+    const art=new Image();
+    art.src=enemyArt(gameEnemy(),'hurt');
+    const enemy=$('enemySprite');
+    try{
+      await art.decode();
+      const {naturalWidth:w,naturalHeight:h}=art;
+      const canvas=document.createElement('canvas');
+      canvas.width=w;canvas.height=h;
+      const ctx=canvas.getContext('2d');
+      ctx.drawImage(art,0,0);
+      const alpha=ctx.getImageData(0,0,w,h).data;
+      // Chest and lower flank. Advance inward past narrow protrusions such as a club or a branch.
+      return [.57,.73].map(fraction=>{
+        const y=Math.round(h*fraction),segment=Math.max(3,Math.round(w*.07));
+        for(let x=Math.round(w*.08);x<w-segment;x++){
+          let covered=0;
+          for(let k=0;k<segment;k++)if(alpha[(y*w+x+k)*4+3]>170)covered++;
+          if(covered>=segment*.92)return spritePoint(enemy,w,h,x+segment*.12,y);
+        }
+        return spritePoint(enemy,w,h,w*.34,y);
+      });
+    }catch{
+      const box=enemy.getBoundingClientRect();
+      return [.57,.73].map(y=>({x:box.left+box.width*.34,y:box.top+box.height*y}));
+    }
+  }
+  function aimDouble(targets){
+    const style=scene.style,fx=$('doubleAttackFx').getBoundingClientRect();
+    const [sword,paws]=['hero','dog'].map((key,index)=>{
+      const point=spritePoint($(key==='hero'?'heroSprite':'companionSprite'),...doubleArt[key],...doubleTip[key]);
+      const target=targets[index],move=key==='hero'?'blade':'paws';
+      style.setProperty('--'+move+'-x',target.x-point.x+'px');
+      style.setProperty('--'+move+'-y',target.y-point.y+'px');
+      return point;
+    });
+    style.setProperty('--blade-start-x',sword.x-fx.left+'px');
+    style.setProperty('--blade-start-y',sword.y-fx.top+'px');
+    style.setProperty('--lead-x',sword.x-fx.left-23+'px');
+    style.setProperty('--lead-y',sword.y-fx.top+13+'px');
+    const dog=$('gameCompanion').getBoundingClientRect();
+    style.setProperty('--dog-energy-y',paws.y-dog.top+'px');
+  }
+  function doubleFrame(b,phase,hero,dog){
+    if(phase)scene.dataset.double=phase;
+    scene.dataset.doubleHero=hero;
+    scene.dataset.doubleDog=dog;
+    renderTeamSprites(b);
+  }
+  function doubleImpact(b,phase,hero,dog,target,damage){
+    const fx=$('doubleAttackFx').getBoundingClientRect();
+    scene.style.setProperty('--double-hit-x',target.x-fx.left+'px');
+    scene.style.setProperty('--double-hit-y',target.y-fx.top+'px');
+    doubleFrame(b,phase,hero,dog);
+    setEnemyPose('hurt',0);
+    b.hp=Math.max(0,b.hp-damage);
+    hitNumber(damage,'enemy');
+    refresh();
+  }
+  function clearDouble(){
+    delete scene.dataset.double;
+    delete scene.dataset.doubleHero;
+    delete scene.dataset.doubleDog;
+    delete scene.dataset.doubleCharge;
+  }
   function doubleAttack(){
     return run(async b=>{
       if(b.doubleUsed)return;
+      await Promise.all([doubleReady,forestMusic.doublePending()]);
+      if(current()!==b||!ready(b))return;
       const total=gamePower()*3+25;
       const first=Math.max(1,Math.round(total*.43));
       story('Ibrahim e seu fiel escudeiro preparam um golpe combinado.');
       if(data.game.exploration.boss)setEnemyPose('defend',0);
-      for(const [index,damage] of [first,total-first].entries()){
-        scene.dataset.motion=index?'companion-windup':'hero-windup';
-        setHeroPose(index?'idle':'ready',0);
-        await wait(index?410:460);
-        scene.dataset.motion=index?'companion-strike':'hero-strike';
-        setHeroPose(index?'idle':'attack',0);
-        setEnemyPose('hurt',0);
-        cue(index?'companion':'slash');
-        b.hp=Math.max(0,b.hp-damage);hitNumber(damage,'enemy');refresh();
-        if(index){
-          await wait(340);
-          scene.dataset.companionPose='recover';
-          renderTeamSprites(b);
-          await wait(340);
-        }else await wait(610);
-      }
+      doubleFrame(b,'staging','brace','coil');
+      const targets=await doubleTargets();
+      if(current()!==b||!ready(b))return;
+      aimDouble(targets);
+      scene.dataset.double='charge';
+      scene.dataset.doubleCharge='dog';
+      forestMusic.duck(2.25,.76);
+      forestMusic.doubleStrike();
+      const started=performance.now();
+      const at=ms=>wait(Math.max(0,started+ms-performance.now()));
+
+      await at(580);
+      doubleFrame(b,'approach','step','coil');
+      await at(780);
+      doubleFrame(b,null,'cut','coil');
+      await at(940);
+      doubleImpact(b,'blade','cut','coil',targets[0],first);
+      await at(1040);
+      doubleFrame(b,null,'follow','prime');
+      await at(1190);
+      doubleFrame(b,null,'recover','prime');
+      await at(1480);
+      delete scene.dataset.doubleCharge;
+      doubleFrame(b,'leap','recover','spring');
+      setEnemyPose('idle',0);
+      await at(1600);
+      doubleFrame(b,null,'recover','strike');
+      await at(1740);
+      doubleImpact(b,'paws','recover','strike',targets[1],total-first);
+      await at(1850);
+      doubleFrame(b,null,'recover','land');
+      await at(2180);
+      doubleFrame(b,'finish','','return');
+      await at(2330);
+      doubleFrame(b,null,'','step');
+      await at(2480);
+      doubleFrame(b,null,'','return');
+      await at(2620);
+      doubleFrame(b,null,'','step');
+      await at(2780);
+      doubleFrame(b,null,'','');
+      await at(3100);
+      clearDouble();
       b.doubleUsed=true;
       b.attacks=(b.attacks||0)+1;
       setHeroPose('idle',0);
