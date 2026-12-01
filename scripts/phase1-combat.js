@@ -9,6 +9,11 @@
     image.src='assets/ogre-r18/refinamento-02/'+stance+'-'+pose+'.webp';
     ogreReactionImages.push(image);
   }
+  const defenseReady=Promise.allSettled(['lower','defend','impact','dog-step','dog-cover','dog-impact','dog-recover'].map(pose=>{
+    const image=new Image();
+    image.src='assets/defense-r20/'+pose+'.webp';
+    return image.decode();
+  }));
   const ogreReactionReady=Promise.all(ogreReactionImages.map(image=>image.decode())).then(()=>true,()=>false);
   const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
   const current=()=>data.game.dailyBattle[todayKey];
@@ -19,7 +24,7 @@
 
   function refresh(){
     renderGame();
-    const b=current(),disabled=busy||!ready(b);
+    const b=current(),disabled=busy||!ready(b)||!modal.hidden;
     for(const id of ['attackBtn','defendBtn','doubleBtn','bagBtn']){
       $(id).disabled=disabled||(id==='doubleBtn'&&!!b?.doubleUsed);
     }
@@ -61,6 +66,17 @@
     save();
     hitNumber(damage,'hero');
     refresh();
+  }
+  function setDefense(b,phase){
+    delete scene.dataset.defenseRecoil;
+    if(phase)scene.dataset.defense=phase;
+    else delete scene.dataset.defense;
+    renderTeamSprites(b);
+    if(!phase)return;
+    const fx=$('defenseFx').getBoundingClientRect();
+    const shield=spritePoint($('heroSprite'),182,153,120,99);
+    scene.style.setProperty('--r20-shield-x',shield.x-fx.left+'px');
+    scene.style.setProperty('--r20-shield-y',shield.y-fx.top+'px');
   }
   function aimOgreClub(){
     const art=$('ogreAttackArt'), hero=$('heroSprite').getBoundingClientRect();
@@ -120,16 +136,26 @@
     setHeroPose(guarded?'defend':'hurt',0);
     scene.toggleAttribute('data-ogre-reaction',reactionReady);
     effect.dataset.guard=guarded?'on':'';
+    if(guarded){
+      setDefense(b,'impact');
+      setTimeout(()=>{
+        if(current()!==b||scene.dataset.defense!=='impact'||scene.dataset.ogreStrike!=='impact')return;
+        scene.dataset.defenseRecoil='';
+        renderTeamSprites(b);
+      },78);
+    }
     applyEnemyImpact(b,combat,damage);
     forestMusic.ogreSound('shield');
     story(guarded?'O escudo bloqueou 60% do golpe. Ibrahim perdeu '+damage+' de vida.':'A clava atingiu Ibrahim. −'+damage+' de vida.');
     await wait(480);
 
     scene.dataset.ogreStrike='return';
+    if(guarded)setDefense(b,'return');
     await wait(520);
     delete scene.dataset.incoming;
     setEnemyPose('idle',0);
-    if(combat.hp&&!guarded)setHeroPose('idle',0);
+    if(guarded)setDefense(b,'');
+    if(combat.hp)setHeroPose('idle',0);
     scene.dataset.ogreStrike='settle';
     effect.dataset.guard='';
     if(!combat.hp)window.forestWorld.resolveBattle(b);
@@ -148,6 +174,10 @@
       return;
     }
     const boss=data.game.exploration.boss,guarded=!!b.guardActive;
+    if(guarded&&scene.dataset.defense!=='hold'){
+      await Promise.all([defenseReady,forestMusic.defensePending()]);
+      setDefense(b,'hold');
+    }
     const raw=b.counterDamage??(10+Math.floor(Math.random()*9));
     b.counterDamage=raw;
     b.pendingEnemy=true;
@@ -165,18 +195,23 @@
     setHeroPose(guarded?'defend':'hurt',830);
     effect.dataset.guard=guarded?'on':'';
     cue('roots');
-    if(guarded)sound('block');
+    if(guarded){setDefense(b,'impact');forestMusic.defenseStrike();}
     applyEnemyImpact(b,combat,damage);
     story(guarded?'O escudo bloqueou 60% do golpe. Ibrahim perdeu '+damage+' de vida.':'Ibrahim perdeu '+damage+' de vida.');
-    await wait(860);
+    if(guarded){
+      await wait(470);
+      setDefense(b,'return');
+      await wait(390);
+      setDefense(b,'');
+    }else await wait(860);
     delete scene.dataset.incoming;
     setEnemyPose('idle',0);
     if(!combat.hp)window.forestWorld.resolveBattle(b);
   }
 
-  async function run(action){
+  async function run(action,fromBag=false){
     const b=current();
-    if(busy||!ready(b))return;
+    if(busy||!ready(b)||(!modal.hidden&&!fromBag))return;
     busy=true;refresh();
     try{await action(b);}
     finally{
@@ -187,6 +222,8 @@
       delete scene.dataset.ogreStrike;
       scene.removeAttribute('data-ogre-reaction');
       delete scene.dataset.incoming;
+      delete scene.dataset.defense;
+      delete scene.dataset.defenseRecoil;
       effect.dataset.cue='';effect.dataset.guard='';
       busy=false;
       refresh();
@@ -374,11 +411,21 @@
   }
   function defend(){
     return run(async b=>{
+      await Promise.all([defenseReady,forestMusic.defensePending()]);
+      if(current()!==b||!ready(b))return;
       b.guardActive=true;b.pendingEnemy=true;save();
-      setHeroPose('defend',0);cue('ward');
+      setDefense(b,'lower');
+      setHeroPose('defend',0);sound('ward');
       story('Ibrahim ergueu o escudo.');
-      await wait(560);
+      await wait(220);
+      setDefense(b,'hold');
+      await wait(340);
       await enemyTurn(b);
+      if(scene.dataset.defense){
+        setDefense(b,'return');
+        await wait(300);
+        setDefense(b,'');
+      }
       setHeroPose('idle',0);
     });
   }
@@ -394,14 +441,12 @@
     const opening=modal.hidden;
     const combat=data.game.combat,b=current();
     modal.dataset.mode=mode;
-    $('bagMessage').textContent=message||(map?'':'Vida de Ibrahim: '+combat.hp+'/'+combat.maxHp);
-    if(map){
-      const meter=$('bagHealth');
-      meter.setAttribute('aria-valuemax',combat.maxHp);
-      meter.setAttribute('aria-valuenow',combat.hp);
-      meter.querySelector('i').style.width=(combat.hp/combat.maxHp*100)+'%';
-      meter.querySelector('.bag-health-track span').textContent=combat.hp+' / '+combat.maxHp;
-    }
+    $('bagMessage').textContent=message;
+    const meter=$('bagHealth');
+    meter.setAttribute('aria-valuemax',combat.maxHp);
+    meter.setAttribute('aria-valuenow',combat.hp);
+    meter.querySelector('i').style.width=(combat.hp/combat.maxHp*100)+'%';
+    meter.querySelector('.bag-health-track span').textContent=combat.hp+' / '+combat.maxHp;
     const items=$('battleBagItems');
     items.replaceChildren();
     for(const item of gameStore){
@@ -411,8 +456,8 @@
       const copy=document.createElement('div');
       const name=document.createElement('strong');name.textContent=item.name;
       const count=document.createElement('span');
-      count.className=map?'bag-quantity':'';
-      count.textContent=map?'×'+quantity:' · '+quantity;
+      count.className='bag-quantity';
+      count.textContent='×'+quantity;
       name.append(count);
       const desc=document.createElement('small');desc.textContent=item.desc;
       copy.append(name,desc);
@@ -426,8 +471,9 @@
     }
     modal.hidden=false;
     if(opening){
+      if(!map)refresh();
       modal.querySelector('.bag-close').focus();
-      if(map)sound('bag-open');
+      sound('bag-open');
     }
   }
   function useItem(item,mode){
@@ -462,7 +508,7 @@
       }
       heal(id);b.pendingEnemy=true;save();refresh();
       await enemyTurn(b);
-    });
+    },true);
   }
 
   window.attackGuardian=normalAttack;
@@ -476,9 +522,9 @@
     const finish=()=>{
       modal.hidden=true;
       modal.classList.remove('is-closing');
+      if(!map)refresh();
       $(map?'mapBagBtn':'bagBtn').focus({preventScroll:true});
     };
-    if(!map){finish();return;}
     modal.classList.add('is-closing');
     sound('bag-close');
     setTimeout(finish,170);

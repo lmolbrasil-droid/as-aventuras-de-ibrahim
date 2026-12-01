@@ -50,7 +50,10 @@ window.forestMusic = (() => {
   const doubleBytes=fetch('assets/double-r19/ataque-duplo.wav')
     .then(response=>{if(!response.ok)throw Error('Arquivo de áudio indisponível');return response.arrayBuffer();})
     .catch(error=>{console.warn('Ataque Duplo:',error.message);});
-  let doubleBuffer,doubleLoad;
+  let doubleBuffer,doubleLoad,defenseBuffer,defenseLoad;
+  const defenseBytes=fetch('assets/defense-r20/shield.wav')
+    .then(response=>{if(!response.ok)throw Error('Arquivo de áudio indisponível');return response.arrayBuffer();})
+    .catch(error=>console.warn('Defesa:',error.message));
   const ogreRecordings={growl:null,swing:null,step:null,shield:null};
   const ogreLevels={growl:.51,swing:.94,step:.66,shield:.67};
   const ogreBytes=Object.keys(ogreRecordings).map(async cue=>{
@@ -79,6 +82,9 @@ window.forestMusic = (() => {
       .then(bytes=>bytes&&ctx.decodeAudioData(bytes))
       .then(buffer=>{lightningBuffer=buffer;})
       .catch(error=>console.warn('Corte Relâmpago:',error.message));
+    defenseLoad=defenseBytes.then(bytes=>bytes&&ctx.decodeAudioData(bytes))
+      .then(buffer=>{defenseBuffer=buffer;})
+      .catch(error=>console.warn('Defesa:',error.message));
     doubleLoad=doubleBytes.then(bytes=>bytes&&ctx.decodeAudioData(bytes))
       .then(buffer=>{doubleBuffer=buffer;})
       .catch(error=>console.warn('Ataque Duplo:',error.message));
@@ -334,6 +340,15 @@ window.forestMusic = (() => {
         presence.gain.value=3;
         gain.connect(presence);presence.connect(dry);
       }else gain.connect(dry);
+      source.start();
+    },
+    defensePending(){return defenseBuffer?undefined:defenseLoad;},
+    defenseStrike(){
+      if(!defenseBuffer||ctx.state!=='running')return;
+      const source=ctx.createBufferSource(),gain=ctx.createGain();
+      source.buffer=defenseBuffer;
+      gain.gain.value=.54;
+      source.connect(gain);gain.connect(dry);
       source.start();
     },
     doublePending(){return doubleBuffer?undefined:doubleLoad;},

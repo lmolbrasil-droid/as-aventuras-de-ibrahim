@@ -171,20 +171,20 @@ body.world-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   #battleScene[data-motion] :is(#gameHero,#gameCompanion,#gameMonster), .victory-team img { animation-duration: .01s !important; }
 }
-#forestImpact[data-guard="on"]::after {
+#battleScene:not([data-defense]) #forestImpact[data-guard="on"]::after {
   left: 12%; bottom: 11%; width: 29%; height: 46%; border-radius: 50%;
   border: 4px double #fff5af; box-shadow: 0 0 21px #ffd182,inset 0 0 20px #ffe68e;
   background: #ffea7430; animation: aura-r5 .85s both;
 }
 
 /* Leather and brass inventory. The world stays in place behind the overlay. */
-#battleBagModal[data-mode="map"], .treasure-modal {
+#battleBagModal, .treasure-modal {
   position: absolute; inset: 0; z-index: 40; display: grid; place-items: center;
   padding: 10px; background: #0b100cd6; overflow: auto;
   animation: forest-overlay-in .24s ease both;
 }
-#battleBagModal[data-mode="map"].is-closing { animation: forest-overlay-out .17s ease both; }
-#battleBagModal[data-mode="map"] .bag-box, .treasure-panel {
+#battleBagModal.is-closing { animation: forest-overlay-out .17s ease both; }
+#battleBagModal .bag-box, .treasure-panel {
   position: relative; max-height: min(94dvh,690px); width: min(100%,460px); overflow: auto;
   box-sizing: border-box; padding: clamp(14px,4vw,24px);
   border: 4px solid #76502e; outline: 1px solid #b99154; outline-offset: -7px; border-radius: 14px;
@@ -194,29 +194,28 @@ body.world-open { overflow: hidden; }
   color: #f8e9c9;
   animation: forest-panel-in .27s cubic-bezier(.18,.7,.28,1) both;
 }
-#battleBagModal[data-mode="map"] h3, .treasure-panel h2 {
+#battleBagModal h3, .treasure-panel h2 {
   color: #f5d798; margin: 0 38px 12px 0; font: 700 clamp(19px,6vw,30px) Georgia,serif;
 }
-#battleBagModal[data-mode="map"] .bag-close {
+#battleBagModal .bag-close {
   top: 10px; right: 10px; background: #3b2419; color: #ffe9ba; border: 1px solid #bb9457;
 }
-#battleBagModal[data-mode="map"] .bag-items { display: grid; gap: 6px; }
-#battleBagModal[data-mode="map"] .bag-item {
+#battleBagModal .bag-items { display: grid; gap: 6px; }
+#battleBagModal .bag-item {
   grid-template-columns: 42px minmax(0,1fr) auto; border: 1px solid #856342; border-radius: 8px;
   background: linear-gradient(120deg,#4f3523,#33231b); padding: 6px; box-shadow: inset 0 1px #bd955926;
 }
-#battleBagModal[data-mode="map"] .bag-item img { background: #1e1816; border: 1px solid #967342; }
-#battleBagModal[data-mode="map"] .bag-item small { color: #e2d0ab; font-size: .78rem; line-height: 1.25; }
-#battleBagModal[data-mode="map"] .bag-item strong { display: block; font-size: .91rem; line-height: 1.1; }
+#battleBagModal .bag-item img { background: #1e1816; border: 1px solid #967342; }
+#battleBagModal .bag-item small { color: #e2d0ab; font-size: .78rem; line-height: 1.25; }
+#battleBagModal .bag-item strong { display: block; font-size: .91rem; line-height: 1.1; }
 .bag-quantity { display: inline-block; padding: 2px 6px; margin-inline-start: 5px; border-radius: 8px;
   border: 1px solid #aa834d; background: #271b13; color: #fce4a9; font-size: .74rem; }
-#battleBagModal[data-mode="map"] .bag-item button, #treasureContinue {
+#battleBagModal .bag-item button, #treasureContinue {
   background: linear-gradient(#8b603b,#50301f); border: 1px solid #e4b972; border-radius: 7px;
   color: #fff4d2; padding: 7px 9px; font-weight: 800; box-shadow: inset 0 1px #f8d28657;
 }
-#battleBagModal[data-mode="map"] .bag-item button:disabled { opacity: .55; }
-#battleBagModal:not([data-mode="map"]) #bagHealth { display: none; }
-#battleBagModal[data-mode="map"] #bagMessage { margin: 6px 0; color: #ecd4a0; min-height: 1em; }
+#battleBagModal .bag-item button:disabled { opacity: .55; }
+#battleBagModal #bagMessage { margin: 6px 0; color: #ecd4a0; min-height: 1em; }
 #bagHealth { margin-bottom: 8px; }
 .bag-health-label { display: block; margin-bottom: 4px; color: #edd4a1; font-size: .83rem; letter-spacing: .04em; }
 .bag-health-track { position: relative; height: 23px; border: 2px solid #c09457; border-radius: 8px; overflow: hidden;
@@ -296,19 +295,19 @@ body.world-open { overflow: hidden; }
 @keyframes strike-spark { from{opacity:1;transform:rotate(var(--angle)) translateX(5px)} to{opacity:0;transform:rotate(var(--angle)) translateX(var(--distance)) scale(.34)} }
 @media(prefers-reduced-motion:reduce){
   #battleScene[data-normal-strike], #battleScene[data-normal-strike] :is(#gameHero,#gameMonster) {animation:none!important;}
-  #battleBagModal[data-mode="map"], #battleBagModal[data-mode="map"] .bag-box, .treasure-modal,.treasure-panel {animation:none;}
+  #battleBagModal, #battleBagModal .bag-box, .treasure-modal,.treasure-panel {animation:none;}
 }
 
 .release-note { margin: 14px 0; color: #536b63; text-align: center; }
 .release-note button { margin-inline-start: .4em; border: 1px solid #6e8b7b; border-radius: 6px; padding: 4px 8px; background: #f4f5df; }
 #ibrahimGame.world-active > .release-note { display: none; }
 @media(max-width:350px){
-  #battleBagModal[data-mode="map"] .bag-box { padding: 12px; }
-  #battleBagModal[data-mode="map"] .bag-item { grid-template-columns: 34px minmax(0,1fr) auto; gap: 6px; padding: 5px; }
-  #battleBagModal[data-mode="map"] .bag-item img { width: 34px; height: 34px; }
-  #battleBagModal[data-mode="map"] .bag-item button { min-width: 0; padding: 6px; font-size: .72rem; }
-  #battleBagModal[data-mode="map"] .bag-item small { font-size: .72rem; }
-  #battleBagModal[data-mode="map"] .bag-item strong { font-size: .83rem; }
+  #battleBagModal .bag-box { padding: 12px; }
+  #battleBagModal .bag-item { grid-template-columns: 34px minmax(0,1fr) auto; gap: 6px; padding: 5px; }
+  #battleBagModal .bag-item img { width: 34px; height: 34px; }
+  #battleBagModal .bag-item button { min-width: 0; padding: 6px; font-size: .72rem; }
+  #battleBagModal .bag-item small { font-size: .72rem; }
+  #battleBagModal .bag-item strong { font-size: .83rem; }
 }
 
 /* Size the gap from the message's actual box, including wrapped text. */
@@ -675,7 +674,7 @@ body.world-open { overflow: hidden; }
   --ogre-hero-retorno:url("../assets/ogre-r18/refinamento-02/defesa-retorno.webp");
   --ogre-hero-assenta:url("../assets/ogre-r18/refinamento-02/defesa-assenta.webp");
 }
-#battleScene[data-ogre-strike="impact"][data-ogre-reaction] #heroSprite[src$="/defend.webp"] {
+#battleScene[data-ogre-strike="impact"][data-ogre-reaction]:not([data-defense]) #heroSprite[src$="/defend.webp"] {
   animation:ogre-shield-reaction .48s steps(1,end) both;
 }
 @keyframes ogre-shield-reaction {
@@ -685,7 +684,7 @@ body.world-open { overflow: hidden; }
   83%,100%{content:var(--ogre-hero-assenta);}
 }
 @media(prefers-reduced-motion:reduce){
-  #battleScene[data-ogre-strike="impact"][data-ogre-reaction] #heroSprite[src$="/defend.webp"] {animation:none;}
+  #battleScene[data-ogre-strike="impact"][data-ogre-reaction]:not([data-defense]) #heroSprite[src$="/defend.webp"] {animation:none;}
   [data-ogre-strike="swing"] #ogreClubTrail,
   [data-ogre-strike="impact"] #ogreStrikeFx::before,
   [data-ogre-strike="impact"] #ogreStrikeFx::after,
@@ -860,4 +859,39 @@ body.world-open { overflow: hidden; }
 @media(prefers-reduced-motion:reduce){
   [data-double="charge"] #doubleAttackFx i:nth-of-type(-n+5) {animation:none}
   #ibrahimGame.in-encounter #battleScene:is([data-double="leap"],[data-double="paws"]) #gameCompanion::before {animation:none}
+}
+
+/* Active defense stays isolated from the incoming animation and other attacks. */
+#ibrahimGame.in-encounter #battleScene[data-defense] #gameHero {z-index:6}
+#ibrahimGame.in-encounter #battleScene[data-defense] #gameCompanion {
+  z-index:5;animation:none;transition:translate .28s ease;
+}
+#battleScene:is([data-defense="lower"],[data-defense="hold"],[data-defense="impact"]) #gameCompanion {
+  translate:clamp(13px,5.4vw,32px) 0;
+}
+#ibrahimGame.in-encounter #battleScene[data-defense="impact"] #companionSprite {animation:guard-dog-recoil .26s ease-out both}
+@keyframes guard-dog-recoil {35%{transform:translateX(-4px)}}
+#defenseFx {position:absolute;inset:0;pointer-events:none;z-index:8}
+#defenseFx::before,#defenseFx i {
+  position:absolute;content:"";opacity:0;left:var(--r20-shield-x);top:var(--r20-shield-y);
+}
+#battleScene:is([data-defense="lower"],[data-defense="hold"]) #defenseFx::before {
+  width:30px;height:37px;border-radius:50%;transform:translate(-72%,-51%) rotate(-10deg);
+  background:radial-gradient(ellipse,transparent 38%,#ffdb766b 62%,#ffd16b9c 67%,transparent 75%);
+  opacity:.9;
+}
+[data-defense="impact"]:not([data-ogre-strike]) #defenseFx i {
+  width:8px;height:2px;background:#ffed9d;border-radius:50%;box-shadow:0 0 5px #ffb449;
+  animation:guard-spark .26s ease-out both;
+}
+#defenseFx i:nth-child(1){--spark-x:22px;--spark-y:-13px;--spark-angle:-33deg}
+#defenseFx i:nth-child(2){--spark-x:20px;--spark-y:11px;--spark-angle:29deg}
+#defenseFx i:nth-child(3){--spark-x:3px;--spark-y:-22px;--spark-angle:72deg}
+@keyframes guard-spark {
+  from{opacity:.95;transform:rotate(var(--spark-angle))}
+  to{opacity:0;transform:translate(var(--spark-x),var(--spark-y)) rotate(var(--spark-angle)) scale(.5)}
+}
+@media(prefers-reduced-motion:reduce){
+  #ibrahimGame.in-encounter #battleScene[data-defense] #gameCompanion {transition:none}
+  #ibrahimGame.in-encounter #battleScene[data-defense="impact"] #companionSprite,[data-defense="impact"] #defenseFx i {animation:none}
 }

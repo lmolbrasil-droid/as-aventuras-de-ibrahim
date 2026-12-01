@@ -371,3 +371,9 @@ Três novas alternativas foram mixadas com latidos e rosnados de gravações com
 O cachorro usa energia azul elétrico na preparação, na investida e no impacto. O núcleo do clarão foi reduzido para deixar o corpo visível. Quatro poses receberam ajustes apenas nos olhos e na boca, com canal alfa preservado. As poses de pouso e retorno conservaram a expressão amigável.
 
 A mixagem C, Eco do Guardião, foi integrada byte a byte e entrou no cache offline. A pose `assets/ogre-r8/hurt.webp` perdeu somente um componente isolado de 553 pixels da borda esquerda, identificado como o fragmento suspenso. As camadas de ataque da clava da R18 permanecem intactas. Duração de 3,10 s, coreografia, dano e regras preservados. A Bíblia de Desenvolvimento no repositório privado foi consultada. Evidências em `revisao-19/ataque-duplo/refinamento-02/`.
+
+## Revisão 20 · Defesa e Mochila
+
+Base R19 aprovada `d40469312fd0e914da1270adee9efab0cdca5286`. Na Defesa, Ibrahim baixa o corpo, mantém o escudo dourado à frente e protege o cachorro, que se aproxima e se abaixa atrás dele. O impacto de Arborian usa faíscas discretas e uma amostra metálica CC0. O Ogro preserva a trajetória e o áudio da clava da R18. Dano e regras continuam iguais.
+
+Mapa e combate compartilham o painel medieval, as imagens, os sons, os contadores e o medidor de vida da mochila. As disponibilidades de itens continuam específicas de cada contexto. Abrir e fechar em combate pausa os comandos sem consumir rodada. Testes locais de ambos os fluxos incluíram funcionamento offline e inventário legado. Evidências em `revisao-20/defesa-e-mochila/`, para avaliação antes de qualquer publicação do jogo.
