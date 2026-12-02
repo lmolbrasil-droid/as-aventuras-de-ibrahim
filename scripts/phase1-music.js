@@ -54,6 +54,15 @@ window.forestMusic = (() => {
   const defenseBytes=fetch('assets/defense-r20/shield.wav')
     .then(response=>{if(!response.ok)throw Error('Arquivo de áudio indisponível');return response.arrayBuffer();})
     .catch(error=>console.warn('Defesa:',error.message));
+  const goldenClips=new Map();
+  const goldenBytes=['preparacao-corte-barreira','impacto-magico','dissipacao'].map(async cue=>{
+    try{
+      const response=await fetch('assets/barreira-r20/'+cue+'.wav');
+      if(!response.ok)throw Error('Arquivo de áudio indisponível');
+      return [cue,await response.arrayBuffer()];
+    }catch(error){console.warn('Barreira Dourada:',cue,error.message);}
+  });
+  let goldenLoad;
   const ogreRecordings={growl:null,swing:null,step:null,shield:null};
   const ogreLevels={growl:.51,swing:.94,step:.66,shield:.67};
   const ogreBytes=Object.keys(ogreRecordings).map(async cue=>{
@@ -82,6 +91,10 @@ window.forestMusic = (() => {
       .then(bytes=>bytes&&ctx.decodeAudioData(bytes))
       .then(buffer=>{lightningBuffer=buffer;})
       .catch(error=>console.warn('Corte Relâmpago:',error.message));
+    goldenLoad=Promise.allSettled(goldenBytes.map(async file=>{
+      const bytes=await file;
+      if(bytes)goldenClips.set(bytes[0],await ctx.decodeAudioData(bytes[1]));
+    }));
     defenseLoad=defenseBytes.then(bytes=>bytes&&ctx.decodeAudioData(bytes))
       .then(buffer=>{defenseBuffer=buffer;})
       .catch(error=>console.warn('Defesa:',error.message));
@@ -340,6 +353,16 @@ window.forestMusic = (() => {
         presence.gain.value=3;
         gain.connect(presence);presence.connect(dry);
       }else gain.connect(dry);
+      source.start();
+    },
+    goldenPending(){return goldenLoad;},
+    goldenSound(cue){
+      const buffer=goldenClips.get(cue);
+      if(!buffer||ctx.state!=='running')return;
+      const source=ctx.createBufferSource(),gain=ctx.createGain();
+      source.buffer=buffer;
+      gain.gain.value=cue==='impacto-magico'?.32:.76;
+      source.connect(gain);gain.connect(dry);
       source.start();
     },
     defensePending(){return defenseBuffer?undefined:defenseLoad;},

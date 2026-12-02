@@ -1,7 +1,16 @@
-const REVISION = 16;
-const CACHE_NAME = 'ibrahim-v164-phase1-r16';
+const REVISION = 17;
+const CACHE_NAME = 'ibrahim-v165-phase1-r17';
 const LEGACY_R6 = 'ibrahim-v154-phase1-r6';
 const CORE = [
+  './assets/barreira-r20/CC0-1.0.txt',
+  './assets/barreira-r20/LICENCA.md',
+  './assets/barreira-r20/dissipacao.wav',
+  './assets/barreira-r20/high.webp',
+  './assets/barreira-r20/impacto-magico.wav',
+  './assets/barreira-r20/low.webp',
+  './assets/barreira-r20/preparacao-corte-barreira.wav',
+  './assets/barreira-r20/rise.webp',
+  './assets/barreira-r20/sweep.webp',
   './assets/defense-r20/CC0-1.0.txt',
   './assets/defense-r20/LICENCA.md',
   './assets/defense-r20/defend.webp',
@@ -30,16 +39,16 @@ const CORE = [
   './assets/double-r19/hero-step.webp',
   './progresso-local.html', './assets/corte-relampago-fantasia-epica.wav',
   './assets/corte-relampago-fantasia-epica-LICENCA.md', './manifest-v143.webmanifest', './manifest.webmanifest',
-  './scripts/phase1.css?v=16', './scripts/phase1-music.js?v=16', './scripts/phase1-sprites.js?v=16',
-  './scripts/phase1-terrain.js?v=16', './scripts/phase1-world.js?v=16',
-  './scripts/phase1-combat.js?v=16', './scripts/phase1-loot.js?v=16', './forest_bg.jpg',
+  './scripts/phase1.css?v=17', './scripts/phase1-music.js?v=17', './scripts/phase1-sprites.js?v=17',
+  './scripts/phase1-terrain.js?v=17', './scripts/phase1-world.js?v=17',
+  './scripts/phase1-combat.js?v=17', './scripts/phase1-loot.js?v=17', './forest_bg.jpg',
   './assets/phase1-official.png', './assets/launch-hero.jpg',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-192-maskable.png',
   './icons/icon-512-maskable.png', './icons/ibrahim-icon-192-v143.png',
   './icons/ibrahim-icon-512-v143.png', './icons/ibrahim-maskable-512-v143.png',
   './assets/item-medicine.svg', './assets/item-cure.svg',
   './assets/forest-treasure.svg', './assets/item-smoke.svg', './assets/item-sleep.svg', './assets/item-backpack.svg',
-  './assets/walk-ibrahim-r10.webp?v=16', './assets/walk-dog-r9.webp?v=16', './assets/walk-dog-side-r15.webp?v=16',
+  './assets/walk-ibrahim-r10.webp?v=17', './assets/walk-dog-r9.webp?v=17', './assets/walk-dog-side-r15.webp?v=17',
   './assets/dupla-rostos.webp', './assets/arena-ogro-r8.webp', './assets/arena-arborian-r8.webp', './assets/combat-commands.svg', './assets/ibrahim_ready.png', './assets/companion_dog.png', './assets/ibrahim_idle.png',
   './assets/ibrahim_attack.png', './assets/ibrahim_defend.png', './assets/ibrahim_hurt.png',
   './assets/ibrahim_celebrate.png', './assets/ibrahim_victory.png',
@@ -95,16 +104,16 @@ const CORE = [
   './assets/sfx_skill.wav', './assets/sfx_win.wav'
 ];
 const INTEGRITY = {
-  './scripts/phase1.css?v=16': 'sha384-GOCJSh3gA+vulGe0wautYkH6CS1MU0A/5Ux028hJLNphUHtsT3lLzJ1QpXCUgCfX',
-  './scripts/phase1-music.js?v=16': 'sha384-PpbLRiMG8mcx6YWyWjH7bZQbfGq499CfJf6yn37WpOQKXaIFLgybhSEbK6z7OqXK',
-  './scripts/phase1-sprites.js?v=16': 'sha384-aJA754//IqKLJtKp4prCPcJ3Fbh9pVTovmTsJE14Y3/jNYYv1n9ptNOuWd1+wsuh',
-  './scripts/phase1-terrain.js?v=16': 'sha384-g4gJTOJRO2vdQqTf7W3drU4FfxsStmNYHjKuG4FTxDK4Rgpaa9H5R7h0jT9plW0k',
-  './scripts/phase1-world.js?v=16': 'sha384-12olz1N9bafJGTEbO3Plw+HINCm4pf0HIHbvFrDcYR01GwgY7kJE9eGCOfYJukln',
-  './scripts/phase1-combat.js?v=16': 'sha384-yDuncuOUoGuGn6mBczi0zpSoLwf057pspBaLzACYf74ZME1RY+VgNwROCtuJiWdl',
-  './scripts/phase1-loot.js?v=16': 'sha384-IMr8MIK6docj9PP5U3cYhCEjXsd0C18OK1bj/WG6afZOMKdZ07eSfgTeNij9M0R0',
-  './assets/walk-ibrahim-r10.webp?v=16': 'sha384-tG9f/AMGF2TOZPaSn8XL+ihlPCR8HCnCwP/bQvMtH4kCDuQXPt8z8W8dmJp8fBJG',
-  './assets/walk-dog-r9.webp?v=16': 'sha384-CgxuWQIw6wGvG+lZ7R76WwqJyi+N5n7KaochCKudt6VEo76Ib7wAG7kpcV/iEmNp',
-  './assets/walk-dog-side-r15.webp?v=16': 'sha384-mDin/BGqAPBttSggGvFGUkHmyQ+HVR7vkwj+7K7y7BFHPFhx0rlh9cO4Ugi9OFO+',
+  './scripts/phase1.css?v=17': 'sha384-7g2M+e+WNHHk/cUnMDSEUUzP/D2Zh0tdx8Wp06q1IlUjwiKuhj3KFIlQWmdnNcfD',
+  './scripts/phase1-music.js?v=17': 'sha384-DvOUI52uehyJ3GYzaFgXcyDu6EyHxqspTQLhsFWQmdyigEK2vf1b30VUQTzm/fsT',
+  './scripts/phase1-sprites.js?v=17': 'sha384-M7bt7p4jezIC0uehuB9XzYzfpwOIvVvYvEzmLolhLdoDcZYfKgdRZOSn+qyIQVFF',
+  './scripts/phase1-terrain.js?v=17': 'sha384-g4gJTOJRO2vdQqTf7W3drU4FfxsStmNYHjKuG4FTxDK4Rgpaa9H5R7h0jT9plW0k',
+  './scripts/phase1-world.js?v=17': 'sha384-12olz1N9bafJGTEbO3Plw+HINCm4pf0HIHbvFrDcYR01GwgY7kJE9eGCOfYJukln',
+  './scripts/phase1-combat.js?v=17': 'sha384-zxink8sAjB9saGdl4mm5XgsoNKyUmSHCOMnc6x+eBbdLFfYMvwxT1yxnj5iJCIF6',
+  './scripts/phase1-loot.js?v=17': 'sha384-IMr8MIK6docj9PP5U3cYhCEjXsd0C18OK1bj/WG6afZOMKdZ07eSfgTeNij9M0R0',
+  './assets/walk-ibrahim-r10.webp?v=17': 'sha384-tG9f/AMGF2TOZPaSn8XL+ihlPCR8HCnCwP/bQvMtH4kCDuQXPt8z8W8dmJp8fBJG',
+  './assets/walk-dog-r9.webp?v=17': 'sha384-CgxuWQIw6wGvG+lZ7R76WwqJyi+N5n7KaochCKudt6VEo76Ib7wAG7kpcV/iEmNp',
+  './assets/walk-dog-side-r15.webp?v=17': 'sha384-mDin/BGqAPBttSggGvFGUkHmyQ+HVR7vkwj+7K7y7BFHPFhx0rlh9cO4Ugi9OFO+',
   './assets/corte-relampago-fantasia-epica.wav': 'sha384-su7JxIqI0RqFC5aA1Er15kNoLkaD2WWzEIubT7MnmXYXhM/Ka1+nvLOC7VCmdeyY',
 };
 const entry = new URL('./index.html', self.registration.scope).href;

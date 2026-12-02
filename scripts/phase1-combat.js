@@ -9,6 +9,11 @@
     image.src='assets/ogre-r18/refinamento-02/'+stance+'-'+pose+'.webp';
     ogreReactionImages.push(image);
   }
+  const goldenReady=Promise.allSettled(['low','sweep','high','rise'].map(pose=>{
+    const image=new Image();
+    image.src='assets/barreira-r20/'+pose+'.webp';
+    return image.decode();
+  }));
   const defenseReady=Promise.allSettled(['lower','defend','impact','dog-step','dog-cover','dog-impact','dog-recover'].map(pose=>{
     const image=new Image();
     image.src='assets/defense-r20/'+pose+'.webp';
@@ -68,6 +73,10 @@
     refresh();
   }
   function setDefense(b,phase){
+    if(scene.dataset.goldenDefense&&phase==='impact')scene.dataset.goldenDefense='hit';
+    const releasing=scene.dataset.goldenDefense&&phase==='return';
+    if(releasing)scene.dataset.goldenDefense='release';
+    if(!phase)delete scene.dataset.goldenDefense;
     delete scene.dataset.defenseRecoil;
     if(phase)scene.dataset.defense=phase;
     else delete scene.dataset.defense;
@@ -77,6 +86,7 @@
     const shield=spritePoint($('heroSprite'),182,153,120,99);
     scene.style.setProperty('--r20-shield-x',shield.x-fx.left+'px');
     scene.style.setProperty('--r20-shield-y',shield.y-fx.top+'px');
+    if(releasing)forestMusic.goldenSound('dissipacao');
   }
   function aimOgreClub(){
     const art=$('ogreAttackArt'), hero=$('heroSprite').getBoundingClientRect();
@@ -146,6 +156,7 @@
     }
     applyEnemyImpact(b,combat,damage);
     forestMusic.ogreSound('shield');
+    if(guarded)forestMusic.goldenSound('impacto-magico');
     story(guarded?'O escudo bloqueou 60% do golpe. Ibrahim perdeu '+damage+' de vida.':'A clava atingiu Ibrahim. −'+damage+' de vida.');
     await wait(480);
 
@@ -175,7 +186,8 @@
     }
     const boss=data.game.exploration.boss,guarded=!!b.guardActive;
     if(guarded&&scene.dataset.defense!=='hold'){
-      await Promise.all([defenseReady,forestMusic.defensePending()]);
+      await Promise.all([defenseReady,forestMusic.defensePending(),forestMusic.goldenPending()]);
+      scene.dataset.goldenDefense='hold';
       setDefense(b,'hold');
     }
     const raw=b.counterDamage??(10+Math.floor(Math.random()*9));
@@ -195,8 +207,9 @@
     setHeroPose(guarded?'defend':'hurt',830);
     effect.dataset.guard=guarded?'on':'';
     cue('roots');
-    if(guarded){setDefense(b,'impact');forestMusic.defenseStrike();}
+    if(guarded)setDefense(b,'impact');
     applyEnemyImpact(b,combat,damage);
+    if(guarded){forestMusic.defenseStrike();forestMusic.goldenSound('impacto-magico');}
     story(guarded?'O escudo bloqueou 60% do golpe. Ibrahim perdeu '+damage+' de vida.':'Ibrahim perdeu '+damage+' de vida.');
     if(guarded){
       await wait(470);
@@ -224,6 +237,8 @@
       delete scene.dataset.incoming;
       delete scene.dataset.defense;
       delete scene.dataset.defenseRecoil;
+      delete scene.dataset.goldenPose;
+      delete scene.dataset.goldenDefense;
       effect.dataset.cue='';effect.dataset.guard='';
       busy=false;
       refresh();
@@ -411,15 +426,33 @@
   }
   function defend(){
     return run(async b=>{
-      await Promise.all([defenseReady,forestMusic.defensePending()]);
+      await Promise.all([defenseReady,goldenReady,forestMusic.defensePending(),forestMusic.goldenPending()]);
       if(current()!==b||!ready(b))return;
       b.guardActive=true;b.pendingEnemy=true;save();
+      const pose=name=>{scene.dataset.goldenPose=name;renderTeamSprites(b);};
+      scene.dataset.goldenDefense='prepare';
+      pose('low');
+      forestMusic.goldenSound('preparacao-corte-barreira');
+      story('Ibrahim prepara a Barreira Dourada.');
+      const start=performance.now();
+      const until=ms=>wait(Math.max(0,start+ms-performance.now()));
+      await until(400);
+      scene.dataset.goldenDefense='sweep';
+      pose('sweep');
+      await until(555);
+      pose('high');
+      await until(702);
+      pose('rise');
+      await until(900);
+      delete scene.dataset.goldenPose;
+      scene.dataset.goldenDefense='form';
       setDefense(b,'lower');
-      setHeroPose('defend',0);sound('ward');
-      story('Ibrahim ergueu o escudo.');
-      await wait(220);
+      setHeroPose('defend',0);
+      story('Ibrahim ergueu o escudo atrás da Barreira Dourada.');
+      await until(1120);
       setDefense(b,'hold');
-      await wait(340);
+      await until(1400);
+      scene.dataset.goldenDefense='hold';
       await enemyTurn(b);
       if(scene.dataset.defense){
         setDefense(b,'return');

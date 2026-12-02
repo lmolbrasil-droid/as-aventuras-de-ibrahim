@@ -452,7 +452,7 @@ body.world-open { overflow: hidden; }
   filter:drop-shadow(0 3px 2px #1615126b); animation:none; transform-origin:50% 94%;
 }
 /* The supplied poses carry more transparent padding than the previous art. */
-#ibrahimGame.in-encounter #gameHero img { scale:1.30; transform-origin:50% 100%; }
+#ibrahimGame.in-encounter #gameHero :is(img,#goldDefenseFx) { scale:1.30; transform-origin:50% 100%; }
 #ibrahimGame.in-encounter #gameCompanion img { scale:1.65; transform-origin:50% 100%; }
 #ibrahimGame.in-encounter .battle-scene:not([data-normal-strike]):not([data-ogre-strike]):not([data-double]):is(:not([data-motion]),[data-motion=""]) #gameHero,
 #ibrahimGame.in-encounter .battle-scene:not([data-normal-strike]):not([data-ogre-strike]):not([data-double]):is(:not([data-motion]),[data-motion=""]) #gameCompanion,
@@ -500,7 +500,7 @@ body.world-open { overflow: hidden; }
 #ibrahimGame.world-active.in-encounter .battle-scene {
   height:clamp(168px,52dvh,510px)!important;
 }
-#ibrahimGame.in-encounter #gameHero img {scale:1.48;}
+#ibrahimGame.in-encounter #gameHero :is(img,#goldDefenseFx) {scale:1.48;}
 #ibrahimGame.in-encounter #gameCompanion img {scale:1.83;}
 #ibrahimGame.in-encounter .battle-menu button {font-size:clamp(1.08rem,4.6vw,1.36rem);}
 #ibrahimGame.in-encounter .battle-menu button span {overflow-wrap:normal;}
@@ -894,4 +894,58 @@ body.world-open { overflow: hidden; }
 @media(prefers-reduced-motion:reduce){
   #ibrahimGame.in-encounter #battleScene[data-defense] #gameCompanion {transition:none}
   #ibrahimGame.in-encounter #battleScene[data-defense="impact"] #companionSprite,[data-defense="impact"] #defenseFx i {animation:none}
+}
+
+/* Coordinates are the same as the hero image, including the R18 contact (120,99). */
+#goldDefenseFx {
+  position:absolute;inset:0;width:100%;height:100%;
+  pointer-events:none;overflow:visible;visibility:hidden;
+}
+[data-golden-defense] #goldDefenseFx {visibility:visible}
+[data-golden-defense] #defenseFx::before {visibility:hidden}
+#goldDefenseFx :is(path,circle) {opacity:0}
+#goldDefenseFx .gold-charge,#goldDefenseFx .gold-sweep,#goldDefenseFx .gold-edge {
+  fill:none;stroke:#fff1a3;stroke-linecap:round;filter:drop-shadow(0 0 3px #ffba3b);
+}
+#goldDefenseFx .gold-charge {stroke-width:2.7}
+[data-golden-defense="prepare"] #goldDefenseFx .gold-charge {animation:gold-charge .4s ease-out both}
+@keyframes gold-charge {from{opacity:.18}to{opacity:.95}}
+#goldDefenseFx .gold-sweep {stroke-width:3.6;stroke-dasharray:1}
+[data-golden-defense="sweep"] #goldDefenseFx .gold-sweep {animation:gold-trace .5s ease-out both}
+[data-golden-pose="sweep"] #goldDefenseFx .gold-sweep {d:path("M 130 120 Q 140 109 126 97")}
+[data-golden-pose="high"] #goldDefenseFx .gold-sweep {d:path("M 130 120 Q 140 109 126 97 Q 138 89 126 80")}
+@keyframes gold-trace {from{stroke-dashoffset:-.65;opacity:.75}to{stroke-dashoffset:0;opacity:1}}
+[data-golden-defense="form"] #goldDefenseFx .gold-sweep {animation:gold-trace-out .38s ease-out both}
+@keyframes gold-trace-out {from{opacity:1}to{opacity:0}}
+#goldDefenseFx .gold-veil {fill:url(#goldBarrierVeil)}
+#goldDefenseFx .gold-edge {stroke-width:2.45}
+[data-golden-defense="form"] #goldDefenseFx :is(.gold-veil,.gold-edge) {animation:gold-form .5s ease-out both}
+@keyframes gold-form {from{opacity:0}to{opacity:.92}}
+[data-golden-defense="hold"] #goldDefenseFx :is(.gold-veil,.gold-edge) {opacity:.92}
+[data-golden-defense="hit"] #goldDefenseFx :is(.gold-veil,.gold-edge) {animation:gold-brace .39s ease-out both}
+@keyframes gold-brace {0%,100%{opacity:.92}30%{opacity:1}}
+#goldDefenseFx .gold-burst {fill:url(#goldBarrierBurst)}
+#goldDefenseFx .gold-wave {fill:none;stroke:#ffe3a0;stroke-width:1.4}
+[data-golden-defense="hit"] #goldDefenseFx .gold-burst {animation:gold-burst .22s ease-out both}
+[data-golden-defense="hit"] #goldDefenseFx .gold-wave {
+  transform-origin:120px 99px;animation:gold-contact-wave .34s ease-out both;
+}
+@keyframes gold-burst {0%,19%{opacity:.9}100%{opacity:0}}
+@keyframes gold-contact-wave {from{opacity:1;transform:scale(.48)}to{opacity:0;transform:scale(2)}}
+#goldDefenseFx :is(.gold-sparks,.gold-release) circle {fill:#ffe8a0;filter:drop-shadow(0 0 2px #ffc457)}
+[data-golden-defense="hit"] #goldDefenseFx .gold-sparks circle,
+[data-golden-defense="release"] #goldDefenseFx .gold-release circle {animation:gold-drift .38s ease-out both}
+#goldDefenseFx g circle:nth-child(1){--gold-x:21px;--gold-y:-18px}
+#goldDefenseFx g circle:nth-child(2){--gold-x:27px;--gold-y:-4px}
+#goldDefenseFx g circle:nth-child(3){--gold-x:13px;--gold-y:18px}
+#goldDefenseFx g circle:nth-child(4){--gold-x:5px;--gold-y:-29px}
+#goldDefenseFx g circle:nth-child(5){--gold-x:25px;--gold-y:13px}
+@keyframes gold-drift {from{opacity:1}to{opacity:0;transform:translate(var(--gold-x),var(--gold-y))}}
+[data-golden-defense="release"] #goldDefenseFx :is(.gold-veil,.gold-edge) {animation:gold-release .38s ease-out both}
+@keyframes gold-release {from{opacity:.86}to{opacity:0}}
+@media(prefers-reduced-motion:reduce){
+  [data-golden-defense] #goldDefenseFx :is(path,circle){animation:none}
+  [data-golden-defense="prepare"] #goldDefenseFx .gold-charge,
+  [data-golden-defense="sweep"] #goldDefenseFx .gold-sweep,
+  [data-golden-defense]:is([data-golden-defense="form"],[data-golden-defense="hit"]) #goldDefenseFx :is(.gold-veil,.gold-edge) {opacity:.74}
 }

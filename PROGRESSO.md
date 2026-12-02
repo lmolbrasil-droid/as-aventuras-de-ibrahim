@@ -377,3 +377,11 @@ A mixagem C, Eco do Guardião, foi integrada byte a byte e entrou no cache offli
 Base R19 aprovada `d40469312fd0e914da1270adee9efab0cdca5286`. Na Defesa, Ibrahim baixa o corpo, mantém o escudo dourado à frente e protege o cachorro, que se aproxima e se abaixa atrás dele. O impacto de Arborian usa faíscas discretas e uma amostra metálica CC0. O Ogro preserva a trajetória e o áudio da clava da R18. Dano e regras continuam iguais.
 
 Mapa e combate compartilham o painel medieval, as imagens, os sons, os contadores e o medidor de vida da mochila. As disponibilidades de itens continuam específicas de cada contexto. Abrir e fechar em combate pausa os comandos sem consumir rodada. Testes locais de ambos os fluxos incluíram funcionamento offline e inventário legado. Evidências em `revisao-20/defesa-e-mochila/`, para avaliação antes de qualquer publicação do jogo.
+
+### R20 · Refinamento 01 · Barreira Dourada
+
+Base `b016a8e206b003dcbfa3dd636510d4f83baf1d32`. A Defesa inicia com espada baixa e carga dourada. O corte ascendente começa aos 400 ms. O rastro cede lugar à barreira curva aos 900 ms, enquanto a postura defensiva da R20 protege Ibrahim e o cachorro. A guarda está formada aos 1.400 ms e dura até o ataque inimigo. Clarão, onda e faíscas partem do ponto de contato. A recuperação dissolve a barreira e retoma as posições iniciais.
+
+As três faixas originais da sequência são CC0 e carregam offline. O contato aproveita os sons metálicos aprovados e os reforça com um acento mágico discreto. A Mochila aprovada, a redução de 60% e os outros ataques permanecem. Evidências em `revisao-20/defesa-e-mochila/refinamento-01/`.
+
+Regressão final aprovada em Chromium, com cache offline, comandos de combate, inventário legado e tela cheia. A revisão interna da PWA passa de 16 para 17, com o cache `ibrahim-v165-phase1-r17`, os novos recursos da Barreira Dourada e a integridade dos arquivos versionados conferida. Prévia de teste autorizada para o PR nº 2 após atualização dos créditos. A avaliação no Android físico permanece pendente.
