@@ -257,7 +257,7 @@ async function run(){
     await page.evaluate(()=>{window.dice=0;});
     const randomRoute=route(page,'grass');
     await openIntro(page,/Ogro/, 'ogre-r8/idle.webp',()=>randomRoute);
-    assert.equal(await page.locator('#enemyHPText').textContent(),'64/64');
+    assert.equal(await page.locator('#enemyHPText').textContent(),'60/60');
     const ogreAudio=await audioSignature(page);
     assert.notDeepEqual(mapAudio,ogreAudio);
     const encounter=await position(page);
@@ -298,7 +298,7 @@ async function run(){
     await waitAsset(page,'ogre-r8/hurt.webp');
     await snapshot(page,'impacto-ogro');
     const afterNormal=await page.evaluate(()=>data.game.dailyBattle[todayKey].hp);
-    assert.equal(afterNormal,48);
+    assert.equal(afterNormal,40);
     await page.waitForFunction(()=>!document.getElementById('doubleBtn').disabled);
     const ogre=await page.evaluate(()=>ogreTrace);
     assert.deepEqual(ogre.map(beat=>beat[0]),['regroup','prepare','swing','impact','return','settle']);
@@ -309,7 +309,7 @@ async function run(){
     assert.deepEqual(await page.evaluate(()=>ogreAudio),[['prepare',485],['swing',448],['swing',265],['impact',365]]);
     const strikeTrace=await page.evaluate(()=>strikeTrace);
     assert.deepEqual(strikeTrace.map(beat=>beat[0]),['prepare','swing','impact','recover']);
-    assert.deepEqual(strikeTrace.map(beat=>beat[2]),[64,64,48,48]);
+    assert.deepEqual(strikeTrace.map(beat=>beat[2]),[60,60,40,40]);
     assert.ok(strikeTrace[2][1]-strikeTrace[0][1]>=1100);
     assert.ok(strikeTrace[3][1]-strikeAt>=1700);
     assert.deepEqual(await page.evaluate(()=>strikeAudio),[['prepare',2.5,[]]]);
@@ -415,8 +415,8 @@ async function run(){
       const data=new Uint8Array(a.frequencyBinCount);a.getByteFrequencyData(data);return data.every(v=>v<6);
     });
     assert.ok(await page.evaluate(async()=>{
-      const cache=await caches.open('ibrahim-v172-phase1-r24');
-      return !!(await cache.match('./index.html'))&&!!(await cache.match('./scripts/phase1-world.js?v=21'));
+      const cache=await caches.open('ibrahim-v173-phase1-r25');
+      return !!(await cache.match('./index.html'))&&!!(await cache.match('./scripts/phase1-world.js?v=25'));
     }));
     const manifest=await context.request.get(url+'/manifest-v143.webmanifest');
     assert.equal(manifest.status(),200);

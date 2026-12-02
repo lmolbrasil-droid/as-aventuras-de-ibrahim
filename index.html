@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head>
-<meta name="ibrahim-revision" content="24"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><meta content="#1678bd" name="theme-color"/><meta content="yes" name="mobile-web-app-capable"/><meta content="yes" name="apple-mobile-web-app-capable"/><meta content="default" name="apple-mobile-web-app-status-bar-style"/><link href="manifest-v143.webmanifest" rel="manifest"/><link href="icons/ibrahim-icon-512-v143.png" rel="icon" type="image/png" sizes="512x512"/><link href="icons/ibrahim-icon-192-v143.png" rel="apple-touch-icon" sizes="192x192"/><title>As Aventuras de Ibrahim</title><style>
+<meta name="ibrahim-revision" content="25"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><meta content="#1678bd" name="theme-color"/><meta content="yes" name="mobile-web-app-capable"/><meta content="yes" name="apple-mobile-web-app-capable"/><meta content="default" name="apple-mobile-web-app-status-bar-style"/><link href="manifest-v143.webmanifest" rel="manifest"/><link href="icons/ibrahim-icon-512-v143.png" rel="icon" type="image/png" sizes="512x512"/><link href="icons/ibrahim-icon-192-v143.png" rel="apple-touch-icon" sizes="192x192"/><title>As Aventuras de Ibrahim</title><style>
 :root{--blue:#1678bd;--ink:#17324d;--muted:#61758b}*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#0879c9 0%,#075b9d 100%);background-attachment:fixed;color:var(--ink);font-family:system-ui,sans-serif}main{max-width:760px;margin:auto;padding:16px 13px 40px}.hero,.panel{border-radius:24px;overflow:hidden;box-shadow:0 7px 22px #24506b18}.hero{background:#1678bd;color:white}.hero img{display:block;width:100%;height:240px;object-fit:cover;object-position:45% 38%}.heroText{padding:18px 14px 20px;text-align:center}.heroText h1{display:block;width:100%;font-size:clamp(20px,5.7vw,34px);line-height:1.12;white-space:nowrap;letter-spacing:-.045em;font-weight:1000;margin:0 0 9px;color:#fff;text-align:center;-webkit-text-stroke:.45px #fff;text-shadow:0 2px 0 #0b4f83,0 4px 0 #0b4f83,0 6px 12px #06365a88,0 0 14px #ffd65a55}.heroText p{margin:0;font-weight:700}.panel{background:white;border:2px solid #d7ebf5;padding:18px;margin-top:15px}.score{text-align:center;background:linear-gradient(135deg,#fff,#fff6d9);border-color:#ffdf83}.eyebrow{font-size:13px;font-weight:900;letter-spacing:1.4px;color:#68829a}.big{font-size:56px;font-weight:950;color:#e49b12;line-height:1.1}.sub,.note{color:var(--muted)}.progress{height:14px;background:#e6eef4;border-radius:20px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;background:linear-gradient(90deg,#45c78b,#ffcf4a);width:0}.heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}h2{font-size:21px;margin:0}.date{font-size:12px;color:var(--muted);text-align:right;font-weight:700}.task{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #e8eff4}.task:last-child{border:0}.task input{width:26px;height:26px;accent-color:#35ad75;flex:0 0 26px}.task label{flex:1}.task strong{display:block}.task small{display:block;color:var(--muted)}.points{font-weight:900;color:#d99008;white-space:nowrap}.note{font-size:13px;line-height:1.5}.stats,.ranks{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat,.rank{padding:13px;border-radius:15px;background:#f0f8fd}.stat b{display:block;font-size:22px;color:var(--blue)}.stat span,.rank small{font-size:12px;color:var(--muted);font-weight:750}.rank{border:2px solid #dbeefa}.rank .stars{font-size:21px}.rank b{display:block}.rank-card{padding:8px;overflow:hidden;text-align:center;background:#f0f8fd;border:2px solid #dbeefa;border-radius:16px}.rank-card img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:11px;margin-bottom:8px}.rank-card b{display:block;font-size:15px}.rank-card small{display:block;color:var(--muted);font-size:11px;font-weight:750;margin-top:3px}.rank-visual{width:100%;max-width:130px;aspect-ratio:1/1;object-fit:cover;border-radius:12px;display:block;margin:8px auto 0}.rank-visual[hidden]{display:none!important}.stat .rank-name{font-size:16px}.history{padding:11px 0;border-bottom:1px solid #e8eff4}.history:last-child{border:0}.line{display:flex;justify-content:space-between;font-weight:850}.pill{font-size:12px;background:#eaf6ff;border-radius:20px;padding:5px 9px;font-weight:800}.footer{text-align:center;color:#6c8092;font-size:12px;padding:18px}
 
 .celebrate-layer{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden}
@@ -602,9 +602,10 @@ const gameStore=[
  {id:"smoke",name:"Bomba de fumaça",emoji:"",art:"assets/item-smoke.svg",price:25,currency:"coins",type:"consumable",effect:"escape",desc:"Permite fugir da batalha sem perder a aventura."},
  {id:"sleepCandy",name:"Doce do Sono",art:"assets/item-sleep.svg",price:35,currency:"coins",type:"consumable",effect:"sleep",desc:"Impede dois turnos ofensivos do inimigo, inclusive Arborian."}
 ];
+const attackDamage={normal:20,double:50};
 const forestEnemies = {
  guardian: ["Arborian, Guardião da Floresta","🍃",80,"guardian","CLAREIRA DE ARBORIAN"],
- ogre: ["Ogro da Floresta","👹",64,"ogre","FLORESTA ENCANTADA"]
+ ogre: ["Ogro da Floresta","👹",60,"ogre","FLORESTA ENCANTADA"]
 };
 const enemyArt = (enemy, pose = "idle") => enemy[3] === "ogre"
  ? "assets/ogre-r8/" + (pose==="defeated"?"fallen":pose) + ".webp"
@@ -635,11 +636,6 @@ function gameEnemy(){
  return exploration?.inEncounter
   ? forestEnemies[exploration.boss ? "guardian" : "ogre"]
   : forestEnemies.guardian;
-}
-function gamePower(){
- ensureGame();
- const captured=(data.game.capturedCompanions||[]).find(x=>x.id===data.game.equipped.pet);
- return 12+["weapon","pet","armor"].reduce((v,k)=>{let it=gameStore.find(x=>x.id===data.game.equipped[k]);return v+(it?it.power:0)},0)+(captured?3:0);
 }
 function combatArt(character,pose){
  const folder=character==="hero"?(pose==="defeated"?"poses-r10-ibrahim":"poses-r13-ibrahim"):"poses-r8-aprovadas/"+character;
@@ -739,7 +735,7 @@ function renderGame(){
  petStage.querySelector(".captured-pet-badge")?.remove();
  petStage.title=pet?.name||"";
  const captured=data.game.capturedCompanions.find(x=>x.id===data.game.equipped.pet);
- if(captured){
+ if(captured&&!(data.game.exploration?.inEncounter&&enemy[3]==="ogre")){
   const badge=document.createElement("span");badge.className="captured-pet-badge";
   badge.setAttribute("aria-label",captured.name||"Companheiro capturado");
   badge.textContent=captured.emoji||"🐾";petStage.append(badge);
@@ -751,7 +747,7 @@ function renderGame(){
  document.getElementById("attackBtn").disabled=!!battle.won||hp<=0;
  document.getElementById("defendBtn").disabled=!!battle.won||hp<=0;const db=document.getElementById("doubleBtn");if(db){db.disabled=!!battle.won||hp<=0||!!battle.doubleUsed;document.getElementById("doubleLimit").textContent=battle.doubleUsed?"Já usado":"1 uso por batalha";}
  const summary=document.getElementById("gameInventorySummary");
- summary.textContent="Força: "+gamePower()+" ⚔️ · Companheiro: "+(pet?pet.name:"cachorro fiel")+" · Vida: "+hp+"/"+maxHp;
+ summary.textContent="Ataque: "+attackDamage.normal+" · Ataque Duplo: "+attackDamage.double+" · Companheiro: "+(pet?pet.name:"cachorro fiel")+" · Vida: "+hp+"/"+maxHp;
  renderEvolution();
 }
 const combatSoundFiles={sword:"assets/sfx_sword.wav",enemy:"assets/sfx_enemy.wav",hurt:"assets/sfx_enemy.wav",shield:"assets/sfx_shield.wav",skill:"assets/sfx_skill.wav",win:"assets/sfx_win.wav"};
@@ -876,7 +872,7 @@ if((data.days[todayKey]||[]).length){
  hist.append(el);
 }else{hist.textContent="Histórico antigo apagado. Suas novas conquistas aparecerão aqui.";}renderShop();renderGame();save()}
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
- const revision=21,workers=navigator.serviceWorker;
+ const revision=25,workers=navigator.serviceWorker;
  const updateButton=document.getElementById("reloadRevision");
  let registered,checkedAt=0,checking=false,updateRequested=false,latest=revision;
  function showUpdate(){
@@ -929,7 +925,7 @@ render();
 <script src="scripts/phase1-music.js?v=21"></script>
 <script src="scripts/phase1-sprites.js?v=21"></script>
 <script src="scripts/phase1-terrain.js?v=21"></script>
-<script src="scripts/phase1-combat.js?v=24"></script>
+<script src="scripts/phase1-combat.js?v=25"></script>
 <script src="scripts/phase1-loot.js?v=21"></script>
-<script src="scripts/phase1-world.js?v=21"></script>
+<script src="scripts/phase1-world.js?v=25"></script>
 </body></html>

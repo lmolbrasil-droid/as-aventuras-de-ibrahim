@@ -435,3 +435,11 @@ Bomba de Fumaça O integrada byte a byte na Mochila compartilhada. O SHA-256 `41
 Nos testes direcionados, a Defesa contra Ogro e Arborian preservou os 60% de redução, as três pulsações, o halo de 75 unidades SVG para o traço de 5 e a cobertura do cachorro. A Mochila foi verificada em 320, 393 e 430 px. Evidências finais em `revisao-20/defesa-e-mochila/refinamento-10/`. A aprovação da Defesa continua provisória até conferência no Android físico. A versão de teste aguarda autorização expressa.
 
 As três regressões finais consecutivas passaram no Chromium sem renderização simultânea. O desvio de temporização do Refinamento 08 não se repetiu. Foram verificados os quatro comandos, os quatro itens, as seis categorias, a integridade dos recursos, a PWA offline, os dados legados e a tela cheia.
+
+### R20 · Refinamento 11 · Atributos e ajustes da Mochila
+
+Base `23b849fa5b102f6bf407d8fbecc0de8cd5ee50f9`. Ogro com 60 HP, Ataque simples com 20 e Ataque Duplo com 50 em dois impactos de 22 e 28, disponível uma vez por batalha. Encontros legados do Ogro passam a usar máximo de 60 e mantêm a vida atual até esse limite. Arborian, Ibrahim, a Defesa e os danos inimigos mantêm os valores anteriores.
+
+O distintivo de companheiro capturado fica oculto apenas na arena do Ogro. As seis categorias reutilizam os sons existentes de entrada e retorno da Mochila, inclusive offline. As Poções compartilham os quatro SVGs originais da Loja por `item.art`. Bomba O e Doce F seguem preservados como arquivos. Cache interno 25. Evidências em `revisao-20/defesa-e-mochila/refinamento-11/`. A versão de teste aguarda aprovação do usuário.
+
+Três regressões consecutivas passaram sem renderização simultânea. Os testes direcionados confirmaram os dois caminhos de vitória contra o Ogro, o uso único do Duplo, a ocultação contextual do distintivo e os sons nas seis categorias no mapa e em combate offline.

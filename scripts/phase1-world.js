@@ -396,6 +396,11 @@
       saved.savedBattle=battles[todayKey]||null;
       battles[todayKey]={stage:data.game.stage,hp:enemy[2],maxHp:enemy[2],exploration:true};
     }
+    if(!saved.boss){
+      const battle=currentBattle(),maxHp=forestEnemies.ogre[2];
+      battle.maxHp=maxHp;
+      battle.hp=Math.min(battle.hp,maxHp);
+    }
     saved.battleDate=todayKey;
     restoreActors();
     persistPosition();

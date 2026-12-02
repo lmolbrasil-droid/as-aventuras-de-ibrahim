@@ -248,7 +248,7 @@
       const loading=forestMusic.lightningPending();
       if(loading)await loading;
       if(current()!==b||!ready(b))return;
-      const damage=gamePower()+Math.floor(Math.random()*7)+4;
+      const damage=attackDamage.normal;
       story('Ibrahim prepara o Corte Relâmpago.');
       if(data.game.exploration.boss)setEnemyPose('defend',0);
       scene.dataset.normalStrike='prepare';
@@ -367,7 +367,7 @@
       if(b.doubleUsed)return;
       await Promise.all([doubleReady,forestMusic.doublePending()]);
       if(current()!==b||!ready(b))return;
-      const total=gamePower()*3+25;
+      const total=attackDamage.double;
       const first=Math.max(1,Math.round(total*.43));
       story('Ibrahim e seu fiel escudeiro preparam um golpe combinado.');
       if(data.game.exploration.boss)setEnemyPose('defend',0);
@@ -489,7 +489,6 @@
     const combat=data.game.combat;
     combat.hp=id==='medicine'?Math.min(combat.hp+35,combat.maxHp):combat.maxHp;
   }
-  const bagItemArt={sleepCandy:'sleepCandy-f.png',smoke:'smoke-o.png'};
   const bagCategories=[
     ['mapas','Mapas','Nenhum mapa disponível.'],
     ['objetivo','Objetivo','Nenhum objetivo registrado nesta categoria.'],
@@ -511,6 +510,11 @@
     if(category)$('bagCategoryBack').focus({preventScroll:true});
     else if(previous)menu.querySelector(`[data-category="${previous}"]`)?.focus({preventScroll:true});
   }
+  function navigateBagCategory(category){
+    if(modal.dataset.category===(category?.[0]||''))return;
+    showBagCategory(category);
+    sound(category?'bag-open':'bag-close');
+  }
   for(const category of bagCategories){
     const [id,label]=category,button=document.createElement('button');
     button.type='button';
@@ -530,10 +534,10 @@
       icon.append(use);
     }
     button.append(icon,label);
-    button.addEventListener('click',()=>showBagCategory(category));
+    button.addEventListener('click',()=>navigateBagCategory(category));
     $('bagCategories').append(button);
   }
-  $('bagCategoryBack').addEventListener('click',()=>showBagCategory(null));
+  $('bagCategoryBack').addEventListener('click',()=>navigateBagCategory(null));
   function bag(mode,message=''){
     if(mode==='battle'&&(busy||!ready(current())))return;
     const map=mode==='map',inventory=data.game.inventory;
@@ -552,8 +556,7 @@
       const quantity=inventory[item.id]||0;
       const row=document.createElement('article');row.className='bag-item';
       const art=document.createElement('img');
-      const filename=bagItemArt[item.id]||item.id+'.svg';
-      art.src='assets/mochila-r20/'+filename;
+      art.src=item.art;
       art.alt='';
       const copy=document.createElement('div');
       const name=document.createElement('strong');name.textContent=item.name;
@@ -636,7 +639,7 @@
   window.resumeForestTurn=()=>{if(current()?.pendingEnemy)run(enemyTurn);};
   $('mapBagBtn').addEventListener('click',()=>window.forestWorld.openBag());
   modal.addEventListener('keydown',e=>{
-    if(e.key==='Escape'){e.stopPropagation();if(modal.dataset.category)showBagCategory(null);else closeBattleBag();}
+    if(e.key==='Escape'){e.stopPropagation();if(modal.dataset.category)navigateBagCategory(null);else closeBattleBag();}
     if(e.key!=='Tab')return;
     const buttons=[...modal.querySelectorAll('button:not(:disabled)')].filter(button=>!button.closest('[hidden]'));
     const end=e.shiftKey?buttons[0]:buttons.at(-1);

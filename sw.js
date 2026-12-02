@@ -1,5 +1,5 @@
-const REVISION = 24;
-const CACHE_NAME = 'ibrahim-v172-phase1-r24';
+const REVISION = 25;
+const CACHE_NAME = 'ibrahim-v173-phase1-r25';
 const LEGACY_R6 = 'ibrahim-v154-phase1-r6';
 const CORE = [
   './assets/mochila-r20/bestiario-a.png',
@@ -51,8 +51,8 @@ const CORE = [
   './progresso-local.html', './assets/corte-relampago-fantasia-epica.wav',
   './assets/corte-relampago-fantasia-epica-LICENCA.md', './manifest-v143.webmanifest', './manifest.webmanifest',
   './scripts/phase1.css?v=21', './scripts/phase1-music.js?v=21', './scripts/phase1-sprites.js?v=21',
-  './scripts/phase1-terrain.js?v=21', './scripts/phase1-world.js?v=21',
-  './scripts/phase1-combat.js?v=24', './scripts/phase1-loot.js?v=21', './forest_bg.jpg',
+  './scripts/phase1-terrain.js?v=21', './scripts/phase1-world.js?v=25',
+  './scripts/phase1-combat.js?v=25', './scripts/phase1-loot.js?v=21', './forest_bg.jpg',
   './assets/phase1-official.png', './assets/launch-hero.jpg',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-192-maskable.png',
   './icons/icon-512-maskable.png', './icons/ibrahim-icon-192-v143.png',
@@ -122,8 +122,8 @@ const INTEGRITY = {
   './scripts/phase1-music.js?v=21': 'sha384-DvOUI52uehyJ3GYzaFgXcyDu6EyHxqspTQLhsFWQmdyigEK2vf1b30VUQTzm/fsT',
   './scripts/phase1-sprites.js?v=21': 'sha384-R883uOLY1mTVBc/KPSg8eeA+9/sRHwbDcxAy9Kl4mz9k36uxg791I1rnFVArkL6o',
   './scripts/phase1-terrain.js?v=21': 'sha384-g4gJTOJRO2vdQqTf7W3drU4FfxsStmNYHjKuG4FTxDK4Rgpaa9H5R7h0jT9plW0k',
-  './scripts/phase1-world.js?v=21': 'sha384-12olz1N9bafJGTEbO3Plw+HINCm4pf0HIHbvFrDcYR01GwgY7kJE9eGCOfYJukln',
-  './scripts/phase1-combat.js?v=24': 'sha384-q+aBVNt3NOEzR3Rht/M/Ci4GjhB3+N0j3lTkPJ5VWYWmsOd9u6ap0U5mkfKMO5wZ',
+  './scripts/phase1-world.js?v=25': 'sha384-oUSULSHFCKCqBI7ddlQaFkPcCOd3Y1Dv48T/py80bz9nG7eMHT3bqHGXFPBbd7IH',
+  './scripts/phase1-combat.js?v=25': 'sha384-nESUa9R2N8l79k+lD5UM8Xk9RykZTYRejZJXNIeuw2ucqR63hG3Vp8AWfEW+2EAD',
   './scripts/phase1-loot.js?v=21': 'sha384-IMr8MIK6docj9PP5U3cYhCEjXsd0C18OK1bj/WG6afZOMKdZ07eSfgTeNij9M0R0',
   './assets/walk-ibrahim-r10.webp?v=21': 'sha384-tG9f/AMGF2TOZPaSn8XL+ihlPCR8HCnCwP/bQvMtH4kCDuQXPt8z8W8dmJp8fBJG',
   './assets/walk-dog-r9.webp?v=21': 'sha384-CgxuWQIw6wGvG+lZ7R76WwqJyi+N5n7KaochCKudt6VEo76Ib7wAG7kpcV/iEmNp',
