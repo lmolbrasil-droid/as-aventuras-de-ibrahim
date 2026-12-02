@@ -9,9 +9,9 @@ const forestSprites=(()=>{
       down:[3,4,5,6,0,1,2]
     }}
   };
-  for(const atlas of Object.values(atlases))atlas.image.src='assets/'+atlas.file+'?v=17';
+  for(const atlas of Object.values(atlases))atlas.image.src='assets/'+atlas.file+'?v=21';
   const sideWalk=new Image();
-  sideWalk.src='assets/walk-dog-side-r15.webp?v=17';
+  sideWalk.src='assets/walk-dog-side-r15.webp?v=21';
   const sideFrames=16,sideStride=40/1.5;
 
   function draw(ctx,name,x,y,dir,pose){

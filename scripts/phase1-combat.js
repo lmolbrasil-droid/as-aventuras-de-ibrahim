@@ -2,14 +2,14 @@
 (() => {
   const $=id=>document.getElementById(id);
   const scene=$('battleScene'),effect=$('forestImpact'),modal=$('battleBagModal');
-  const sleepId='sleepCandy';
+  const sleepId='sleepCandy',guardedShield=[117,91];
   const ogreReactionImages=[];
   for(const stance of ['normal','defesa'])for(const pose of ['apoio','impacto','retorno','assenta']){
     const image=new Image();
     image.src='assets/ogre-r18/refinamento-02/'+stance+'-'+pose+'.webp';
     ogreReactionImages.push(image);
   }
-  const goldenReady=Promise.allSettled(['low','sweep','high','rise'].map(pose=>{
+  const goldenReady=Promise.allSettled(['refinamento-04/corte','refinamento-02/descida','refinamento-02/guarda','refinamento-02/impacto','refinamento-02/subida'].map(pose=>{
     const image=new Image();
     image.src='assets/barreira-r20/'+pose+'.webp';
     return image.decode();
@@ -83,7 +83,7 @@
     renderTeamSprites(b);
     if(!phase)return;
     const fx=$('defenseFx').getBoundingClientRect();
-    const shield=spritePoint($('heroSprite'),182,153,120,99);
+    const shield=spritePoint($('heroSprite'),182,153,...guardedShield);
     scene.style.setProperty('--r20-shield-x',shield.x-fx.left+'px');
     scene.style.setProperty('--r20-shield-y',shield.y-fx.top+'px');
     if(releasing)forestMusic.goldenSound('dissipacao');
@@ -96,9 +96,8 @@
     // Left edge of the club head and the struck side of Ibrahim's shield,
     // expressed in their source art coordinates.
     const shoulder={x:151,y:253},club={x:268,y:25};
-    const heroScale=Math.min(hero.width/182,hero.height/153);
-    const contact=new DOMPoint(hero.left+(hero.width-182*heroScale)/2+120*heroScale,
-      hero.bottom-(153-99)*heroScale);
+    const shield=spritePoint($('heroSprite'),182,153,...(scene.dataset.goldenDefense?guardedShield:[120,99]));
+    const contact=new DOMPoint(shield.x,shield.y);
     const target=contact.matrixTransform(matrix.inverse());
     const reach=Math.hypot(club.x-shoulder.x,club.y-shoulder.y);
     const dip=Math.max(0,target.y-shoulder.y-168);
@@ -424,6 +423,29 @@
       await enemyTurn(b,true);
     });
   }
+  function positionGoldenBlade(progress){
+    const arc=$('goldBarrierArc');
+    const tip=arc.getPointAtLength(progress*arc.getTotalLength());
+    const angle=Math.atan2(tip.y-92,tip.x-65);
+    const grip={x:tip.x-40*Math.cos(angle),y:tip.y-40*Math.sin(angle)};
+    const elbow={x:75+(grip.x-75)*.56,y:96+(grip.y-96)*.58+6};
+    $('goldSleeve').setAttribute('d',`M 76 98 L ${elbow.x} ${elbow.y}`);
+    $('goldForearm').setAttribute('d',`M ${elbow.x} ${elbow.y} L ${grip.x} ${grip.y}`);
+    $('goldBlade').setAttribute('transform',`translate(${tip.x} ${tip.y}) rotate(${angle*180/Math.PI})`);
+    arc.style.setProperty('--gold-draw',String(1-progress));
+  }
+  function drawGoldenArc(){
+    const start=performance.now();
+    return new Promise(resolve=>{
+      function frame(now){
+        const time=Math.max(0,Math.min(1,(now-start)/500));
+        positionGoldenBlade(time*time*(3-2*time));
+        if(time<1)requestAnimationFrame(frame);
+        else resolve();
+      }
+      requestAnimationFrame(frame);
+    });
+  }
   function defend(){
     return run(async b=>{
       await Promise.all([defenseReady,goldenReady,forestMusic.defensePending(),forestMusic.goldenPending()]);
@@ -431,27 +453,26 @@
       b.guardActive=true;b.pendingEnemy=true;save();
       const pose=name=>{scene.dataset.goldenPose=name;renderTeamSprites(b);};
       scene.dataset.goldenDefense='prepare';
-      pose('low');
+      pose('refinamento-04/corte');
+      positionGoldenBlade(0);
       forestMusic.goldenSound('preparacao-corte-barreira');
       story('Ibrahim prepara a Barreira Dourada.');
       const start=performance.now();
       const until=ms=>wait(Math.max(0,start+ms-performance.now()));
       await until(400);
       scene.dataset.goldenDefense='sweep';
-      pose('sweep');
-      await until(555);
-      pose('high');
-      await until(702);
-      pose('rise');
-      await until(900);
+      await drawGoldenArc();
       delete scene.dataset.goldenPose;
       scene.dataset.goldenDefense='form';
       setDefense(b,'lower');
       setHeroPose('defend',0);
       story('Ibrahim ergueu o escudo atrás da Barreira Dourada.');
-      await until(1120);
+      const pulses=$('goldBarrierArc').getAnimations().map(animation=>animation.finished);
+      await wait(220);
       setDefense(b,'hold');
-      await until(1400);
+      await Promise.allSettled(pulses);
+      // Render the settled contour on its own frame before the opponent begins.
+      await new Promise(resolve=>requestAnimationFrame(resolve));
       scene.dataset.goldenDefense='hold';
       await enemyTurn(b);
       if(scene.dataset.defense){
@@ -468,6 +489,51 @@
     const combat=data.game.combat;
     combat.hp=id==='medicine'?Math.min(combat.hp+35,combat.maxHp):combat.maxHp;
   }
+  const bagItemArt={sleepCandy:'sleepCandy-f.png',smoke:'smoke-o.png'};
+  const bagCategories=[
+    ['mapas','Mapas','Nenhum mapa disponível.'],
+    ['objetivo','Objetivo','Nenhum objetivo registrado nesta categoria.'],
+    ['bestiario','Bestiário','Nenhuma entrada registrada.'],
+    ['pedras','Pedras','Nenhuma pedra disponível.'],
+    ['espolios','Espólios','Nenhum espólio disponível.'],
+    ['pocoes','Poções','']
+  ];
+  function showBagCategory(category){
+    const menu=$('bagCategories'),panel=$('bagCategory'),potions=$('bagPotionPanel');
+    const previous=modal.dataset.category;
+    modal.dataset.category=category?.[0]||'';
+    menu.hidden=!!category;
+    panel.hidden=!category;
+    potions.hidden=category?.[0]!=='pocoes';
+    $('bagCategoryTitle').textContent=category?.[1]||'';
+    $('bagCategoryEmpty').textContent=category?.[2]||'';
+    $('bagCategoryEmpty').hidden=!category?.[2];
+    if(category)$('bagCategoryBack').focus({preventScroll:true});
+    else if(previous)menu.querySelector(`[data-category="${previous}"]`)?.focus({preventScroll:true});
+  }
+  for(const category of bagCategories){
+    const [id,label]=category,button=document.createElement('button');
+    button.type='button';
+    button.dataset.category=id;
+    const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    icon.setAttribute('viewBox','0 0 96 90');
+    icon.setAttribute('aria-hidden','true');
+    if(id==='bestiario'){
+      const art=document.createElementNS(icon.namespaceURI,'image');
+      art.setAttribute('width','96');
+      art.setAttribute('height','90');
+      art.setAttribute('href','assets/mochila-r20/bestiario-a.png');
+      icon.append(art);
+    } else {
+      const use=document.createElementNS(icon.namespaceURI,'use');
+      use.setAttribute('href','assets/mochila-categorias.svg#'+id);
+      icon.append(use);
+    }
+    button.append(icon,label);
+    button.addEventListener('click',()=>showBagCategory(category));
+    $('bagCategories').append(button);
+  }
+  $('bagCategoryBack').addEventListener('click',()=>showBagCategory(null));
   function bag(mode,message=''){
     if(mode==='battle'&&(busy||!ready(current())))return;
     const map=mode==='map',inventory=data.game.inventory;
@@ -485,7 +551,10 @@
     for(const item of gameStore){
       const quantity=inventory[item.id]||0;
       const row=document.createElement('article');row.className='bag-item';
-      const art=document.createElement('img');art.src=item.art;art.alt='';
+      const art=document.createElement('img');
+      const filename=bagItemArt[item.id]||item.id+'.svg';
+      art.src='assets/mochila-r20/'+filename;
+      art.alt='';
       const copy=document.createElement('div');
       const name=document.createElement('strong');name.textContent=item.name;
       const count=document.createElement('span');
@@ -504,6 +573,7 @@
     }
     modal.hidden=false;
     if(opening){
+      showBagCategory(null);
       if(!map)refresh();
       modal.querySelector('.bag-close').focus();
       sound('bag-open');
@@ -566,9 +636,9 @@
   window.resumeForestTurn=()=>{if(current()?.pendingEnemy)run(enemyTurn);};
   $('mapBagBtn').addEventListener('click',()=>window.forestWorld.openBag());
   modal.addEventListener('keydown',e=>{
-    if(e.key==='Escape'){e.stopPropagation();closeBattleBag();}
+    if(e.key==='Escape'){e.stopPropagation();if(modal.dataset.category)showBagCategory(null);else closeBattleBag();}
     if(e.key!=='Tab')return;
-    const buttons=[...modal.querySelectorAll('button:not(:disabled)')];
+    const buttons=[...modal.querySelectorAll('button:not(:disabled)')].filter(button=>!button.closest('[hidden]'));
     const end=e.shiftKey?buttons[0]:buttons.at(-1);
     if(document.activeElement!==end)return;
     e.preventDefault();

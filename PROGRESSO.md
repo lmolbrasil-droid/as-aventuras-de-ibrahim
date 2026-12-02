@@ -385,3 +385,53 @@ Base `b016a8e206b003dcbfa3dd636510d4f83baf1d32`. A Defesa inicia com espada baix
 As três faixas originais da sequência são CC0 e carregam offline. O contato aproveita os sons metálicos aprovados e os reforça com um acento mágico discreto. A Mochila aprovada, a redução de 60% e os outros ataques permanecem. Evidências em `revisao-20/defesa-e-mochila/refinamento-01/`.
 
 Regressão final aprovada em Chromium, com cache offline, comandos de combate, inventário legado e tela cheia. A revisão interna da PWA passa de 16 para 17, com o cache `ibrahim-v165-phase1-r17`, os novos recursos da Barreira Dourada e a integridade dos arquivos versionados conferida. Prévia de teste autorizada para o PR nº 2 após atualização dos créditos. A avaliação no Android físico permanece pendente.
+
+### R20 · Refinamento 02 · Guarda ajoelhada
+
+Base `9caef32f97dac11b85a720700d23e8a100d29d81`. Ibrahim ganha quatro quadros defensivos com descida, guarda ajoelhada, expressão de esforço e subida. O escudo sobe até a altura da cabeça. O arco da Barreira Dourada é simétrico, com núcleo branco-dourado, brilho externo e interior translúcido. O alvo da clava na guarda acompanha o novo ponto do escudo. O corte ascendente, a trajetória do cachorro, o áudio, a Mochila, a redução de 60% e as regras seguem a R20 aprovada.
+
+Cache interno 18 inclui os quatro sprites defensivos para uso offline. Evidências em `revisao-20/defesa-e-mochila/refinamento-02/`.
+
+### R20 · Refinamento 03 · Arco contínuo e categorias da Mochila
+
+Preserva a implementação local do Refinamento 02. A ponta da espada percorre o mesmo caminho SVG que vira a Barreira Dourada. O traço engrossa nesse lugar e pulsa três vezes antes de liberar o ataque inimigo. Guarda ajoelhada, expressão, cachorro, áudio, contato e redução de dano de 60% permanecem.
+
+Mapa e batalha compartilham o menu Mapas, Objetivo, Bestiário, Pedras, Espólios e Poções. As cinco primeiras categorias têm painel e retorno, sem mecânicas novas. Poções contém os quatro itens existentes e mantém as regras de uso. Cache interno 19 inclui os recursos novos. Evidências em `revisao-20/defesa-e-mochila/refinamento-03/`.
+
+### R20 · Refinamento 04 · Silhueta, aura e acabamento da Mochila
+
+A máscara do corte do Refinamento 03 removia pixels do braço e do tronco. O recorte agora preserva a silhueta do corpo e limita a remoção à região da lâmina fixa. A espada articulada, o arco, as três pulsações e a guarda do Refinamento 02 permanecem. A aura estática ganha camadas douradas translúcidas, com faixa nominal de 75 unidades para um núcleo de 5.
+
+A Mochila compartilhada recebe moldura de metal, textura de couro, seis ilustrações de categorias e quatro imagens próprias dos consumíveis. Navegação, itens, regras, preços e inventário permanecem. Cache interno 20 inclui os novos recursos. Evidências em `revisao-20/defesa-e-mochila/refinamento-04/`.
+
+### R20 · Refinamento 05 · Detalhes visuais da Mochila
+
+O Bestiário agora usa um livro de couro com criatura gravada e detalhes dourados. A Bomba de Fumaça tem corpo escuro, pavio e rastros de fumaça. O Doce do Sono ganhou papel roxo, acabamento dourado e selo lunar. O cabeçalho separa o título do botão de fechar. O círculo visível mede 22 px CSS, com área acionável de 44 × 44 px.
+
+A Defesa e a Barreira Dourada do Refinamento 04, os demais recursos da Mochila e as regras permanecem. O cache interno 21 inclui as ilustrações atualizadas. Evidências em `revisao-20/defesa-e-mochila/refinamento-05/`.
+
+### R20 · Refinamento 07 · Bestiário aprovado
+
+A alternativa A do Refinamento 06 foi aplicada byte a byte à categoria Bestiário da Mochila compartilhada. O cache interno 22 inclui o PNG com verificação de integridade. A regressão completa passou no Chromium. Os testes específicos validaram a Mochila em 320, 393 e 430 px, o acesso no mapa e em combate, a preservação do inventário e a imagem offline.
+
+As quatro propostas inéditas por item para Bomba de Fumaça e Doce do Sono estão nas pranchas em `revisao-20/defesa-e-mochila/refinamento-07/`. A integração desses dois itens aguarda a escolha visual.
+
+### R20 · Refinamento 08 · Doce do Sono aprovado
+
+A alternativa F do Refinamento 07 foi integrada byte a byte à categoria Poções da Mochila compartilhada. A revisão interna 23 da PWA inclui o PNG e a verificação de integridade. O carregamento offline serviu arquivos idênticos aos aprovados para o Doce do Sono F e o Bestiário A. Os testes da Mochila em 320, 393 e 430 px verificaram o mapa, o combate e o inventário.
+
+As propostas H, I, J e K da Bomba de Fumaça estão em `revisao-20/defesa-e-mochila/refinamento-08/`, ampliadas e em tamanho real. A imagem ativa da Bomba de Fumaça segue a do Refinamento 05 até a escolha visual.
+
+A regressão completa passou na segunda execução. A primeira, em paralelo à renderização, falhou numa tolerância temporal da Defesa do Ogro. O código e os critérios da Defesa foram preservados.
+
+### R20 · Refinamento 09 · Bomba de Fumaça em ilustração 2D
+
+Propostas L, M, N e O apresentadas no commit de evidências `c45899caf0581c1d6095378bb09769e80480eada`. As três regressões passaram em sequência. A alternativa O recebeu aprovação visual.
+
+### R20 · Refinamento 10 · Consolidação local
+
+Bomba de Fumaça O integrada byte a byte na Mochila compartilhada. O SHA-256 `4135737fcd2a72340a68d5105feda85b0868db54d5f7e3153490ccdef0f706cb` coincide no original, no PNG integrado e na resposta servida offline. A revisão interna 24 da PWA usa `ibrahim-v172-phase1-r24`. Bestiário A, Doce F, botão X, estética da Mochila e demais elementos continuam como aprovados.
+
+Nos testes direcionados, a Defesa contra Ogro e Arborian preservou os 60% de redução, as três pulsações, o halo de 75 unidades SVG para o traço de 5 e a cobertura do cachorro. A Mochila foi verificada em 320, 393 e 430 px. Evidências finais em `revisao-20/defesa-e-mochila/refinamento-10/`. A aprovação da Defesa continua provisória até conferência no Android físico. A versão de teste aguarda autorização expressa.
+
+As três regressões finais consecutivas passaram no Chromium sem renderização simultânea. O desvio de temporização do Refinamento 08 não se repetiu. Foram verificados os quatro comandos, os quatro itens, as seis categorias, a integridade dos recursos, a PWA offline, os dados legados e a tela cheia.

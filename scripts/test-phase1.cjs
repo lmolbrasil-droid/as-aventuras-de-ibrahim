@@ -176,6 +176,7 @@ async function run(){
     await snapshot(page,'exploracao');
     await page.evaluate(()=>scoreAnalyser.context.suspend());
     await page.locator('#mapBagBtn').tap();
+    await page.getByRole('button',{name:'Poções',exact:true}).click();
     await audioSignature(page);
     await visible(page,'#battleBagModal');
     const beforeBag=await position(page);
@@ -267,6 +268,7 @@ async function run(){
     await page.waitForFunction(()=>!document.getElementById('attackBtn').disabled);
     assert.equal(await page.evaluate(()=>data.game.combat.hp),116);
     await page.locator('#bagBtn').tap();
+    await page.getByRole('button',{name:'Poções',exact:true}).click();
     await visible(page,'#battleBagModal');
     await page.locator('#battleBagItems .bag-item').first().getByRole('button').tap();
     await page.waitForFunction(()=>!document.getElementById('attackBtn').disabled);
@@ -312,6 +314,7 @@ async function run(){
     assert.ok(strikeTrace[3][1]-strikeAt>=1700);
     assert.deepEqual(await page.evaluate(()=>strikeAudio),[['prepare',2.5,[]]]);
     await page.locator('#bagBtn').tap();
+    await page.getByRole('button',{name:'Poções',exact:true}).click();
     await page.getByRole('button',{name:'Usar Doce do Sono'}).tap();
     await page.waitForFunction(()=>data.game.dailyBattle[todayKey].sleepTurns===2&&!document.querySelector('#defendBtn').disabled);
     const health=await page.evaluate(()=>data.game.combat.hp);
@@ -361,6 +364,7 @@ async function run(){
     assert.ok(await page.evaluate(()=>data.game.dailyBattle[todayKey].hp<80));
 
     await page.locator('#bagBtn').tap();
+    await page.getByRole('button',{name:'Poções',exact:true}).click();
     await page.getByRole('button',{name:'Usar Doce do Sono'}).tap();
     await page.waitForFunction(()=>data.game.dailyBattle[todayKey].sleepTurns===2&&!document.querySelector('#defendBtn').disabled);
     await snapshot(page,'arborian-adormecido');
@@ -411,8 +415,8 @@ async function run(){
       const data=new Uint8Array(a.frequencyBinCount);a.getByteFrequencyData(data);return data.every(v=>v<6);
     });
     assert.ok(await page.evaluate(async()=>{
-      const cache=await caches.open('ibrahim-v165-phase1-r17');
-      return !!(await cache.match('./index.html'))&&!!(await cache.match('./scripts/phase1-world.js?v=17'));
+      const cache=await caches.open('ibrahim-v172-phase1-r24');
+      return !!(await cache.match('./index.html'))&&!!(await cache.match('./scripts/phase1-world.js?v=21'));
     }));
     const manifest=await context.request.get(url+'/manifest-v143.webmanifest');
     assert.equal(manifest.status(),200);
@@ -451,6 +455,7 @@ async function run(){
       await itemPage.goto(url);
       await waitAsset(itemPage,'ogre-r8/idle.webp');
       await itemPage.locator('#bagBtn').click();
+      await itemPage.getByRole('button',{name:'Poções',exact:true}).click();
       assert.equal(await itemPage.getByRole('button',{name:'Usar Rede de captura'}).count(),0);
       assert.equal(await itemPage.evaluate(()=>forestLoot.drops.some(drop=>drop.id==='river-net')),false);
       const item=itemPage.locator('.bag-item').filter({hasText:effect});
