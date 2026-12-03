@@ -189,7 +189,7 @@
       scene.dataset.goldenDefense='hold';
       setDefense(b,'hold');
     }
-    const raw=b.counterDamage??(10+Math.floor(Math.random()*9));
+    const raw=b.counterDamage??(boss?20+Math.floor(Math.random()*11):10+Math.floor(Math.random()*9));
     b.counterDamage=raw;
     b.pendingEnemy=true;
     save();
