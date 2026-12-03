@@ -1060,3 +1060,29 @@ body.world-open { overflow: hidden; }
   #battleBagModal h3 img {width:23px;height:25px}
 }
 @media(prefers-reduced-motion:reduce){#bagCategories button{transition:none}}
+
+
+/* R21 · apresentação exclusiva do Guardião da Floresta.
+   A escala aprovada da arena (#gameMonster) não é alterada. */
+#ibrahimGame #encounterIntro[data-boss="guardian"] {
+  padding: max(8px, env(safe-area-inset-top)) 10px max(14px, env(safe-area-inset-bottom));
+  align-content: center;
+  gap: clamp(6px, 2dvh, 16px);
+}
+#ibrahimGame #encounterIntro[data-boss="guardian"] img {
+  width: min(96vw, 720px);
+  max-width: 100%;
+  height: min(66dvh, 590px);
+  object-fit: contain;
+  object-position: center bottom;
+}
+#ibrahimGame #encounterIntro[data-boss="guardian"] > div {
+  position: relative; z-index: 1; max-width: min(96vw, 760px);
+}
+#ibrahimGame #encounterIntro[data-boss="guardian"] strong {
+  font-size: clamp(23px, 5.3vw, 43px);
+  text-wrap: balance;
+}
+@media(max-height: 600px) {
+  #ibrahimGame #encounterIntro[data-boss="guardian"] img {height: min(57dvh, 420px);}
+}
