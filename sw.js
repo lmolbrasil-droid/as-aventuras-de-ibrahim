@@ -1,7 +1,9 @@
-const REVISION = 25;
-const CACHE_NAME = 'ibrahim-v173-phase1-r25';
+const REVISION = 28;
+const CACHE_NAME = 'ibrahim-v173-phase1-r28';
 const LEGACY_R6 = 'ibrahim-v154-phase1-r6';
 const CORE = [
+  './assets/arborian-r21/repouso.webp',
+  './assets/arborian-r21/repouso-estatico.webp',
   './assets/mochila-r20/bestiario-a.png',
   './assets/mochila-r20/injection.svg',
   './assets/mochila-r20/medicine.svg',
@@ -50,7 +52,7 @@ const CORE = [
   './assets/double-r19/hero-step.webp',
   './progresso-local.html', './assets/corte-relampago-fantasia-epica.wav',
   './assets/corte-relampago-fantasia-epica-LICENCA.md', './manifest-v143.webmanifest', './manifest.webmanifest',
-  './scripts/phase1.css?v=21', './scripts/phase1-music.js?v=21', './scripts/phase1-sprites.js?v=21',
+  './scripts/phase1.css?v=26', './scripts/phase1-music.js?v=21', './scripts/phase1-sprites.js?v=21',
   './scripts/phase1-terrain.js?v=21', './scripts/phase1-world.js?v=25',
   './scripts/phase1-combat.js?v=25', './scripts/phase1-loot.js?v=21', './forest_bg.jpg',
   './assets/phase1-official.png', './assets/launch-hero.jpg',
@@ -118,7 +120,7 @@ const INTEGRITY = {
   './assets/mochila-r20/smoke-o.png': 'sha384-NDVtPt4MNyPkaPQ6DqjVfSnFpjU/4NEc2Bh1JSnKFK4bjR0GMjEW02rYEas/baJ5',
   './assets/mochila-r20/sleepCandy-f.png': 'sha384-NXarVrP0e1pfQHkXV+k2irCGMawDztRGv+lqjWjzy/kOADkP/PIbVQe7wQKHQTcT',
   './assets/mochila-r20/bestiario-a.png': 'sha384-x4a94derm0J/EtoP3ajUF0cQsGSYO5suIbZGcCKIdAAyN445Q13VH/i9HPMFB4PF',
-  './scripts/phase1.css?v=21': 'sha384-TNrG+Dba7khQJVdFEGQFXgX1G/1aHxshvuMe9xbT4jDOjf7JFWwLbw1m0hElc5H6',
+  './scripts/phase1.css?v=26': 'sha384-/y7OatQ5dN8201suwsOGQatdUfaonDKysukERAY16biKXL2M/Y36CGA33T2kJdVe',
   './scripts/phase1-music.js?v=21': 'sha384-DvOUI52uehyJ3GYzaFgXcyDu6EyHxqspTQLhsFWQmdyigEK2vf1b30VUQTzm/fsT',
   './scripts/phase1-sprites.js?v=21': 'sha384-R883uOLY1mTVBc/KPSg8eeA+9/sRHwbDcxAy9Kl4mz9k36uxg791I1rnFVArkL6o',
   './scripts/phase1-terrain.js?v=21': 'sha384-g4gJTOJRO2vdQqTf7W3drU4FfxsStmNYHjKuG4FTxDK4Rgpaa9H5R7h0jT9plW0k',

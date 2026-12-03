@@ -443,3 +443,34 @@ Base `23b849fa5b102f6bf407d8fbecc0de8cd5ee50f9`. Ogro com 60 HP, Ataque simples 
 O distintivo de companheiro capturado fica oculto apenas na arena do Ogro. As seis categorias reutilizam os sons existentes de entrada e retorno da Mochila, inclusive offline. As Poções compartilham os quatro SVGs originais da Loja por `item.art`. Bomba O e Doce F seguem preservados como arquivos. Cache interno 25. Evidências em `revisao-20/defesa-e-mochila/refinamento-11/`. A versão de teste aguarda aprovação do usuário.
 
 Três regressões consecutivas passaram sem renderização simultânea. Os testes direcionados confirmaram os dois caminhos de vitória contra o Ogro, o uso único do Duplo, a ocultação contextual do distintivo e os sons nas seis categorias no mapa e em combate offline.
+
+### R20 · Aprovação definitiva no Android físico
+
+Em 02/12/2026, o usuário aprovou as sete correções do Refinamento 11 no Android físico. Commit aprovado `4cc845ff0cd273f68685eb1b988aac874d4839b7`, Deploy Preview `6b0fc6813b8f1f2c4acf2049`, cache interno 25. O PR nº 2 foi mesclado em `80cff40f4ed44e2b361a244e83ec20f3761a0ec2`, com conteúdo idêntico ao commit aprovado. Referências de rollback registradas antes do merge: main anterior `574d25b01acb6e2e4f7e1b79d4dd05b1758bd943` e deploy de produção anterior `6b03c2044468e8e0f70ab7c1`. Produção confirmada pelo usuário no deploy `6b0fc9f4faf52a9becaf3c5e`, com cache interno 25. O usuário confirmou que o aplicativo instalado foi atualizado e aprovou o resultado no Android físico.
+
+Um ensaio local na mesma origem usou o manifesto e a entrada instalada da main anterior. O roteiro registrou explicitamente o worker antigo e acionou a atualização no navegador. Depois de ativar a revisão 25, o teste recarregou offline, abriu o mapa e confirmou moedas, diamantes, inventário, HP e registros legados da amostra. A aprovação da instalação em produção foi confirmada pelo usuário.
+
+A próxima etapa prevista é a reconstrução de Arborian a partir da capa oficial, com aprovação visual antes de ataques e animações.
+
+### R21 · Etapa 01 · Referência visual de Arborian
+
+Capa oficial preservada como referência principal. Comparação local com o sprite ativo em repouso e proposta técnica documentadas em `revisao-21/etapa-01/`. A produção da arte estática aguarda aprovação da direção visual.
+
+### R21 · Enquadramento horizontal de Arborian em teste local
+
+- Aplicado o deslocamento de 40 px à direita aprovado na evidência `225db9c`. A escala e o eixo vertical da captura de referência, os protagonistas e o recorte interno da arena foram preservados.
+- O repouso usa uma exportação das camadas anteriores de respiração e piscada, com quadro estático para redução de movimento. As poses históricas de ação continuam em uso e a troca de arte permanece perceptível. Nenhuma animação foi reconstruída.
+- O clarão e as faíscas do Corte Relâmpago acompanham o deslocamento. O Ataque Duplo conserva o cálculo dos alvos pela silhueta. O cache local passou à revisão 26.
+- A regressão completa de Chromium e os roteiros de Arborian em 320, 393 e 430 px passaram, incluindo tela cheia e offline. A comparação em Android físico aguarda avaliação.
+
+### R21 · Correção da respiração de Arborian
+
+- A expansão agora se concentra no peito e no abdômen, em ciclos de cinco segundos. O cristal e a armadura acompanham o movimento com amplitude menor. Os membros e as patas permanecem protegidos pela máscara fixa em todos os quadros.
+- As piscadas e o enquadramento aprovado de 40 px à direita foram preservados. A atualização local do recurso animado usa o cache 27. Nenhuma pose de combate foi alterada nesta correção.
+- Vídeo de 20 segundos capturado no jogo em Chromium offline. A avaliação visual e a fluidez no Android físico continuam pendentes. A exportação sem perdas ocupa 35,6 MB.
+
+### R21 · Otimização do repouso
+
+- Preservada a cópia local do WebP original de 35,65 MB. A versão de teste usa WebP qualidade 85, 375 × 220 px e 173 quadros, com 2,87 MB e redução de 91,95%.
+- O repouso mantém quatro ciclos respiratórios de cinco segundos e a cadência original nas janelas de piscada. A proporção do recurso, os apoios e o enquadramento da arena foram preservados. Cache local 28.
+- Em Chromium emulado, três rodadas por versão registraram redução da mediana de 8,70 para 1,76 s até a decodificação e de 539,3 para 323,3 MiB no RSS do renderizador. A validação em Android físico aguarda aprovação.

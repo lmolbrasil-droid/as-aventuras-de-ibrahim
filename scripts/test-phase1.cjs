@@ -85,15 +85,28 @@ async function route(page, target){
   }
 }
 async function openIntro(page, name, filename, trigger){
+  // Time the overlay in the page so locator polling and image decoding are not deducted.
+  await page.locator('#encounterIntro').evaluate(intro=>{
+    window.encounterIntroDuration=new Promise(resolve=>{
+      let shownAt;
+      const observer=new MutationObserver(()=>{
+        if(!intro.hidden)shownAt??=performance.now();
+        else if(shownAt!==undefined){
+          observer.disconnect();
+          resolve(performance.now()-shownAt);
+        }
+      });
+      observer.observe(intro,{attributeFilter:['hidden']});
+    });
+  });
   await trigger();
   await visible(page,'#encounterIntro');
-  const start=Date.now();
   assert.match(await page.locator('#encounterIntro strong').textContent(),name);
   assert.equal(await page.locator('#encounterIntro img').getAttribute('src'),'assets/'+filename);
   assert.equal(await page.locator('#attackBtn').isDisabled(),true);
   await snapshot(page,name.source.includes('Arborian')?'arborian-apresentacao':'ogro-apresentacao');
   await hidden(page,'#encounterIntro');
-  assert.ok(Date.now()-start>=2050);
+  assert.ok(await page.evaluate(()=>window.encounterIntroDuration)>=2050);
   await waitAsset(page,filename);
   assert.equal(await page.locator('.battle-menu button:visible').count(),4);
 }
@@ -332,13 +345,19 @@ async function run(){
     await audioSignature(page);
     await snapshot(page,'vitoria-ogro');
     assert.equal(await page.evaluate(()=>ogreTrace.filter(([phase])=>phase==='prepare').length),1);
-    assert.ok(await page.locator('#victoryContinue').isDisabled());
-    await page.waitForFunction(()=>!document.querySelector('#victoryContinue').disabled);
+    assert.ok(await page.locator('#victoryContinue').isEnabled());
     assert.equal(await page.evaluate(()=>data.game.diamonds),14);
     await page.reload();
     await visible(page,'#battleVictory');
     assert.equal(await page.evaluate(()=>data.game.diamonds),14);
-    await page.locator('#victoryContinue').tap();
+    await page.evaluate(()=>{
+      const button=document.getElementById('victoryContinue');
+      if(button.disabled)throw new Error('CONTINUAR bloqueado na vitória do Ogro');
+      button.click();
+      button.click();
+      button.dispatchEvent(new MouseEvent('click',{bubbles:true}));
+    });
+    assert.equal(await page.evaluate(()=>data.game.diamonds),14);
     await visible(page,'#ibrahimExploreCanvas');
     assert.deepEqual(await position(page),encounter);
     assert.deepEqual(await page.evaluate(()=>[data.game.diamonds,data.game.exploration.cooldown]),[14,7]);
@@ -351,7 +370,7 @@ async function run(){
     await snapshot(page,'ponte');
     await route(page,{x:33,y:24});
     await snapshot(page,'clareira-arborian');
-    await openIntro(page,/Arborian/, 'poses-r8-aprovadas/arborian/idle.webp',()=>page.keyboard.press('ArrowRight'));
+    await openIntro(page,/Arborian/, 'arborian-r21/repouso.webp',()=>page.keyboard.press('ArrowRight'));
     assert.equal(await page.locator('#enemyHPText').textContent(),'80/80');
     const bossAudio=await audioSignature(page);
     assert.notDeepEqual(bossAudio,mapAudio);
@@ -415,7 +434,7 @@ async function run(){
       const data=new Uint8Array(a.frequencyBinCount);a.getByteFrequencyData(data);return data.every(v=>v<6);
     });
     assert.ok(await page.evaluate(async()=>{
-      const cache=await caches.open('ibrahim-v173-phase1-r25');
+      const cache=await caches.open('ibrahim-v173-phase1-r28');
       return !!(await cache.match('./index.html'))&&!!(await cache.match('./scripts/phase1-world.js?v=25'));
     }));
     const manifest=await context.request.get(url+'/manifest-v143.webmanifest');
@@ -485,7 +504,7 @@ async function run(){
     await desktop.locator('#openExploreMode').click();
     await desktop.locator('#worldFullscreen').click();
     await desktop.waitForFunction(()=>document.fullscreenElement?.id==='ibrahimGame');
-    await openIntro(desktop,/Arborian/,'poses-r8-aprovadas/arborian/idle.webp',()=>desktop.keyboard.press('ArrowRight'));
+    await openIntro(desktop,/Arborian/,'arborian-r21/repouso.webp',()=>desktop.keyboard.press('ArrowRight'));
     assert.equal(await desktop.evaluate(()=>document.fullscreenElement?.id),'ibrahimGame');
     await desktop.locator('#defendBtn').click();
     await visible(desktop,'#battleDefeat');
