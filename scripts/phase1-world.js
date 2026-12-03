@@ -253,6 +253,7 @@
     persistPosition();
     held=null;
     queuedDirection=null;
+    intro.dataset.boss=boss?'guardian':'ogre';
     intro.querySelector('img').src=enemyArt(enemy);
     intro.querySelector('strong').textContent=enemy[0];
     setMode('intro');
