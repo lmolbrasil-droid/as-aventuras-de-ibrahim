@@ -474,3 +474,14 @@ Capa oficial preservada como referência principal. Comparação local com o spr
 - Preservada a cópia local do WebP original de 35,65 MB. A versão de teste usa WebP qualidade 85, 375 × 220 px e 173 quadros, com 2,87 MB e redução de 91,95%.
 - O repouso mantém quatro ciclos respiratórios de cinco segundos e a cadência original nas janelas de piscada. A proporção do recurso, os apoios e o enquadramento da arena foram preservados. Cache local 28.
 - Em Chromium emulado, três rodadas por versão registraram redução da mediana de 8,70 para 1,76 s até a decodificação e de 539,3 para 323,3 MiB no RSS do renderizador. A validação em Android físico aguarda aprovação.
+
+
+### R21 · Complemento de balanceamento de Arborian (candidato)
+
+Base imutável de referência: `74445d7b0abfd97933f6a67732b57f0f2031d900` (PR #4, cache 28). Trabalho isolado na branch `r21-arborian-balanceamento-visual` para não substituir a prévia aprovada nem a produção.
+
+- Apresentação de Arborian: o encontro recebe identificação própria e uma regra CSS com até 96vw × 66dvh, `object-fit:contain`, sem alterações nas dimensões de `#gameMonster` na arena. Ogro conserva a apresentação anterior.
+- Ataque de Arborian: candidato 20–30 de dano, mantida a proteção de 60% da Barreira Dourada (8–12). Ogro permanece com 10–18; o dano da ação retomada continua persistido em `counterDamage`.
+- HP de 250: proposto, ainda não integrado ao HTML de aproximadamente 5,4 MB por falha de transporte na gravação GitHub; nenhuma alegação de integração ou teste nesse ponto. Ao integrar, atualizar `forestEnemies.guardian[2]`, sem corromper encontros/saves legados.
+- Expressões: repouso aprovado permanece; as poses de ataque, dor, defesa e derrota ainda vêm dos sprites históricos e exigem novas artes coerentes com o modelo oficial. Não considerar aprovadas ou implementadas.
+- Revisão do cache 28 e SHA-384: pendente até o conjunto ser fechado. Nenhum teste Chromium ou Android físico foi executado nesta branch. Nenhum PR, merge ou deploy criado por este complemento.
