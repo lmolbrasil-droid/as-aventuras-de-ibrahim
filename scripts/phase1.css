@@ -440,12 +440,13 @@ body.world-open { overflow: hidden; }
 #ibrahimGame.in-encounter #gameMonster {
   bottom:calc(var(--battle-floor) + 4px)!important; height:min(80%,240px)!important; width:46%!important; right:3%!important;
 }
+#ibrahimGame.boss-encounter { --arborian-offset:40px; }
 #ibrahimGame.boss-encounter #gameMonster {
   height:calc(100% - var(--battle-floor) - 32px)!important;
   width: min(110%, 650px)!important; right:auto!important; left:61%;
-  translate:-50% 0;
+  translate:calc(-50% + var(--arborian-offset)) 0;
 }
-#ibrahimGame.boss-encounter #gameMonster.enemy-pose-defeated {left:52%;}
+#ibrahimGame.boss-encounter #gameMonster.enemy-pose-defeated {left:52%;translate:-50% 0;}
 #ibrahimGame.in-encounter .battle-scene #gameMonster img,
 #ibrahimGame.in-encounter .battle-scene #gameHero img,
 #ibrahimGame.in-encounter .battle-scene #gameCompanion img {
@@ -551,8 +552,8 @@ body.world-open { overflow: hidden; }
   37% { transform:translateY(-6px) scale(1.025);filter:drop-shadow(0 0 18px #c2f575); }
   66% { transform:translateX(-5%) translateY(-2px); }
 }
-#ibrahimGame.boss-encounter [data-normal-strike="impact"] #normalStrikeFx::before {right:24%;top:31%;}
-#ibrahimGame.boss-encounter [data-normal-strike="impact"] #normalStrikeFx i {right:35%;}
+#ibrahimGame.boss-encounter [data-normal-strike="impact"] #normalStrikeFx::before {right:calc(24% - var(--arborian-offset));top:31%;}
+#ibrahimGame.boss-encounter [data-normal-strike="impact"] #normalStrikeFx i {right:calc(35% - var(--arborian-offset));}
 #ibrahimGame.boss-encounter #forestImpact:is([data-cue="slash"],[data-cue="companion"])::before {right:22%;}
 
 #ibrahimGame.in-encounter .battle-menu .command-name {font-size:1.3em;}
